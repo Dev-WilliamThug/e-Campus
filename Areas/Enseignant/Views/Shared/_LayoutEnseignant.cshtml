@@ -1,0 +1,81 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Actif(string c) => controller == c ? "actif" : "";
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - e-Campus Enseignant</title>
+    <link rel="stylesheet" href="~/css/enseignant.css" asp-append-version="true" />
+</head>
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="marque">
+            <img class="logo" src="~\img\logo-saint-jean.JPG" alt="Logo Saint Jean" />
+            <div><strong>SAINT JEAN</strong><small>INGÉNIEUR</small></div>
+        </div>
+        <div class="produit"><span class="pastille">e</span>-Campus <small>PORTAIL ENSEIGNANT</small></div>
+
+        <div class="menu-defilant">
+
+            <p class="section">MON ESPACE PÉDAGOGIQUE</p>
+            <nav class="menu">
+                <a class="@Actif("TableauDeBord")" asp-area="Enseignant" asp-controller="TableauDeBord" asp-action="Index"><span class="ico"><partial name="_Icone" model='"accueil"'></partial></span>Tableau de bord</a>
+                <a class="@Actif("Enseignements")" asp-area="Enseignant" asp-controller="Enseignements" asp-action="Index"><span class="ico"><partial name="_Icone" model='"livre"' /></span>Mes enseignements</a>
+                <a class="@Actif("EmploiDuTemps")" asp-area="Enseignant" asp-controller="EmploiDuTemps" asp-action="Index"><span class="ico"><partial name="_Icone" model='"calendrier"' /></span>Mon emploi du temps</a>
+                <a class="@Actif("Ressources")" asp-area="Enseignant" asp-controller="Ressources" asp-action="Index"><span class="ico"><partial name="_Icone" model='"dossier"' /></span>Ressources pédagogiques</a>
+                <a class="@Actif("CoursEnLigne")" asp-area="Enseignant" asp-controller="CoursEnLigne" asp-action="Index"><span class="ico"><partial name="_Icone" model='"ecran"' /></span>Cours en ligne</a>
+                <a class="@Actif("Indisponibilites")" asp-area="Enseignant" asp-controller="Indisponibilites" asp-action="Index"><span class="ico"><partial name="_Icone" model='"indispo"' /></span>Mes indisponibilités</a>
+            </nav>
+
+            <p class="section">SUIVI DES SÉANCES</p>
+            <nav class="menu">
+                <a class="@Actif("Seances")" asp-area="Enseignant" asp-controller="Seances" asp-action="Index"><span class="ico"><partial name="_Icone" model='"crayon"' /></span>Cahier de texte</a>
+                <a class="@Actif("Appel")" asp-area="Enseignant" asp-controller="Appel" asp-action="Index"><span class="ico"><partial name="_Icone" model='"appel"' /></span>Appel</a>
+                <a class="@Actif("RecapHoraire")" asp-area="Enseignant" asp-controller="RecapHoraire" asp-action="Index"><span class="ico"><partial name="_Icone" model='"horloge"' /></span>Récapitulatif horaire</a>
+            </nav>
+
+            <p class="section">COMMUNICATION</p>
+            <nav class="menu">
+                <a class="@Actif("Babillard")" asp-area="Enseignant" asp-controller="Babillard" asp-action="Index"><span class="ico"><partial name="_Icone" model='"babillard"' /></span>Babillard</a>
+            </nav>
+
+        </div>
+
+        <div class="bas">
+            <div class="carte-user">
+                <span class="avatar">EN</span>
+                <div><strong>Nom Enseignant</strong><small>Spécialité</small></div>
+            </div>
+            <div class="annee"><small>ANNÉE ACADÉMIQUE</small><strong>2026 — 2027</strong></div>
+        </div>
+    </aside>
+
+    <div class="contenu">
+        <header class="entete">
+            <div>
+                <small class="ariane">ESPACE ENSEIGNANT / E-ACADÉMIE</small>
+                <h2>@ViewData["Title"]</h2>
+            </div>
+            <input class="recherche" type="search" placeholder="Rechercher un cours ou une ressource" />
+            <button class="cloche" type="button" aria-label="Notifications"><partial name="_Icone" model='"cloche"' /><span class="badge">2</span></button>
+            <details class="profil">
+                <summary><span class="avatar clair">EN</span><span><strong>Nom Enseignant</strong><small>Enseignant</small></span></summary>
+                <div class="menu-profil">
+                    <a href="#"><partial name="_Icone" model='"utilisateur"' />Mon profil</a>
+                    <a href="#" class="danger" ><partial name="_Icone" model='"deconnexion"' />Déconnexion</a>
+                </div>
+            </details>
+        </header>
+
+        <main class="page">
+            @RenderBody()
+        </main>
+    </div>
+</div>
+</body>
+</html>
