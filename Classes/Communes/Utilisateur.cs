@@ -1,16 +1,18 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace ECampus.Classes.Commune
 {
  
     public class Utilisateur
     {
-
         public int Id { get; set; }
+        [Required]
         public string Mail { get; set; } = string.Empty;
         public string PasswordHash { get; private set; } = string.Empty;
-
+        [Required]
         public string Nom { get; set; } = string.Empty;
+        [Required]
         public string Prenom { get; set; } = string.Empty;
 
         public RoleUtilisateur Role { get; set; }

@@ -122,6 +122,90 @@ body {
 
 .login__footer { color: var(--color-muted); font-size: .8rem; }
 
+/* ---------- Pages d'erreur (403, 404...) ---------- */
+.error-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, .08), transparent 55%),
+        var(--color-bg);
+}
+
+.error-page__header { padding: 1.5rem 2rem; }
+.brand--dark { margin-bottom: 0; }
+.brand--dark .brand__logo { color: #fff; }
+.brand--dark .brand__name { color: var(--color-text); }
+
+.error-page__main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    position: relative;
+}
+
+/* Grand code en filigrane derrière l'icône et le texte */
+.error-code {
+    font-size: clamp(7rem, 24vw, 14rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.04em;
+    color: var(--color-border);
+    user-select: none;
+}
+
+.error-icon {
+    width: 72px; height: 72px;
+    margin-top: -2.5rem;           /* chevauche le grand code */
+    border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--color-danger);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 10px 30px rgba(220, 38, 38, .15);
+}
+
+.error-title { font-size: 1.75rem; margin-top: 1.5rem; }
+
+.error-text {
+    max-width: 46ch;
+    margin-top: .75rem;
+    color: var(--color-muted);
+    line-height: 1.6;
+}
+
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+    margin-top: 2rem;
+}
+
+/* .btn est conçu pour un <button> : on l'adapte à un lien <a> */
+.btn--link { display: inline-block; text-decoration: none; }
+.btn--ghost {
+    background: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+.btn--ghost:hover { background: var(--color-surface); }
+
+.error-page__footer {
+    padding: 1.25rem;
+    text-align: center;
+    color: var(--color-muted);
+    font-size: .8rem;
+}
+
+@media (max-width: 520px) {
+    .error-actions { flex-direction: column; width: 100%; max-width: 320px; }
+}
+
 /* ---------- Responsive (mobile) ---------- */
 @media (max-width: 860px) {
     .login { grid-template-columns: 1fr; }
