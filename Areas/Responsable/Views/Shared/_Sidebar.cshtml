@@ -1,0 +1,65 @@
+@{
+    var controleur = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+
+    // Renvoie "active" si on est sur cette page, sinon une chaîne vide
+    string Actif(string c, string a) => (controleur == c && action == a) ? "active" : "";
+}
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <i class="bi bi-mortarboard-fill"></i>
+        <span>campus</span>
+    </div>
+    <div class="sidebar-label">Espace responsable</div>
+
+    <nav>
+        <a asp-area="Responsable" asp-controller="TableauBord" asp-action="Index"
+           class="nav-link @Actif("TableauBord", "Index")">
+            <i class="bi bi-grid-1x2"></i><span>Tableau de bord</span>
+        </a>
+
+        <div class="nav-section-title">E-Académie</div>
+
+        <a asp-area="Responsable" asp-controller="Enseignants" asp-action="Index"
+           class="nav-link @Actif("Enseignants", "Index")">
+            <i class="bi bi-people"></i><span>Enseignants</span>
+        </a>
+        <a asp-area="Responsable" asp-controller="EmploiTemps" asp-action="Creer"
+           class="nav-link @Actif("EmploiTemps", "Creer")">
+            <i class="bi bi-calendar-plus"></i><span>Créer un emploi du temps</span>
+        </a>
+        <a asp-area="Responsable" asp-controller="Cours" asp-action="Programmer"
+           class="nav-link @Actif("Cours", "Programmer")">
+            <i class="bi bi-plus-lg"></i><span>Programmer un cours</span>
+        </a>
+        <a asp-area="Responsable" asp-controller="EmploiTemps" asp-action="Modifier"
+           class="nav-link @Actif("EmploiTemps", "Modifier")">
+            <i class="bi bi-pencil-square"></i><span>Modifier l'emploi du temps</span>
+        </a>
+
+        <div class="nav-section-title">E-TextBook</div>
+
+        <a asp-area="Responsable" asp-controller="Recapitulatif" asp-action="Index"
+           class="nav-link @Actif("Recapitulatif", "Index")">
+            <i class="bi bi-journal-text"></i><span>Récapitulatif des cours</span>
+        </a>
+        <a asp-area="Responsable" asp-controller="Enseignants" asp-action="Informations"
+           class="nav-link @Actif("Enseignants", "Informations")">
+            <i class="bi bi-person-lines-fill"></i><span>Informations enseignants</span>
+        </a>
+        <a asp-area="Responsable" asp-controller="Credits" asp-action="Index"
+           class="nav-link @Actif("Credits", "Index")">
+            <i class="bi bi-bar-chart"></i><span>Consommation des crédits</span>
+        </a>
+
+        <div class="nav-section-title">E-Babillard</div>
+
+        <a asp-area="Responsable" asp-controller="Documents" asp-action="Publier"
+           class="nav-link @Actif("Documents", "Publier")">
+            <i class="bi bi-file-earmark-arrow-up"></i><span>Publier un document</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">Campus · Gestion académique</div>
+</aside>
