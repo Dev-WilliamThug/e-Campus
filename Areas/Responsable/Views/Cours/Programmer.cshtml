@@ -1,0 +1,75 @@
+@{
+    ViewData["Title"] = "Programmer un cours";
+}
+
+<div class="page-eyebrow">E-Académie · Programmation</div>
+<h1 class="page-title">Programmer un cours</h1>
+<p class="page-subtitle">Choisissez la classe pour laquelle vous souhaitez programmer un cours.</p>
+
+<partial name="_Etapes" model="1" />
+
+<section class="level-section">
+    <h2 class="section-title">Licence 1</h2>
+    <div class="grid-2">
+        <a class="class-card" asp-action="ProgrammerFormulaire" asp-route-classe="L1-FR">
+            <span class="class-card-icon"><i class="bi bi-people"></i></span>
+            <span class="class-card-body">
+                <span class="class-card-title">L1-FR</span>
+                <span class="class-card-sub">Francophone · 48 étudiants</span>
+            </span>
+            <i class="bi bi-chevron-right class-card-arrow"></i>
+        </a>
+        <a class="class-card" asp-action="ProgrammerFormulaire" asp-route-classe="L1-EN">
+            <span class="class-card-icon"><i class="bi bi-people"></i></span>
+            <span class="class-card-body">
+                <span class="class-card-title">L1-EN</span>
+                <span class="class-card-sub">Anglophone · 36 étudiants</span>
+            </span>
+            <i class="bi bi-chevron-right class-card-arrow"></i>
+        </a>
+    </div>
+</section>
+
+<section class="level-section">
+    <h2 class="section-title">Licence 2</h2>
+    <div class="grid-2">
+        <a class="class-card" asp-action="ProgrammerFormulaire" asp-route-classe="L2-FR">
+            <span class="class-card-icon"><i class="bi bi-people"></i></span>
+            <span class="class-card-body">
+                <span class="class-card-title">L2-FR</span>
+                <span class="class-card-sub">Francophone · 42 étudiants</span>
+            </span>
+            <i class="bi bi-chevron-right class-card-arrow"></i>
+        </a>
+        <a class="class-card" asp-action="ProgrammerFormulaire" asp-route-classe="L2-EN">
+            <span class="class-card-icon"><i class="bi bi-people"></i></span>
+            <span class="class-card-body">
+                <span class="class-card-title">L2-EN</span>
+                <span class="class-card-sub">Anglophone · 30 étudiants</span>
+            </span>
+            <i class="bi bi-chevron-right class-card-arrow"></i>
+        </a>
+    </div>
+</section>
+
+<section class="level-section">
+    <h2 class="section-title">Licence 3</h2>
+    <div class="grid-2">
+        <a class="class-card" asp-action="ProgrammerFormulaire" asp-route-classe="L3-FR">
+            <span class="class-card-icon"><i class="bi bi-people"></i></span>
+            <span class="class-card-body">
+                <span class="class-card-title">L3-FR</span>
+                <span class="class-card-sub">Francophone · 38 étudiants</span>
+            </span>
+            <i class="bi bi-chevron-right class-card-arrow"></i>
+        </a>
+        <a class="class-card" asp-action="ProgrammerFormulaire" asp-route-classe="L3-EN">
+            <span class="class-card-icon"><i class="bi bi-people"></i></span>
+            <span class="class-card-body">
+                <span class="class-card-title">L3-EN</span>
+                <span class="class-card-sub">Anglophone · 27 étudiants</span>
+            </span>
+            <i class="bi bi-chevron-right class-card-arrow"></i>
+        </a>
+    </div>
+</section>

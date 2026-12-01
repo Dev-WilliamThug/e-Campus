@@ -1,0 +1,134 @@
+@{
+    ViewData["Title"] = "Programmer un cours";
+
+    var classe = Context.Request.Query["classe"].ToString();
+    if (string.IsNullOrEmpty(classe)) { classe = "L1-FR"; }
+}
+
+<div class="page-eyebrow">E-Académie · Programmation</div>
+<h1 class="page-title">Programmer un cours</h1>
+<p class="page-subtitle">Classe sélectionnée : <strong>@classe</strong></p>
+
+<partial name="_Etapes" model="2" />
+
+<form asp-action="ProgrammerRecap" method="get" class="card form-card">
+    <input type="hidden" name="classe" value="@classe" />
+
+    <!-- Section 1 : créneau -->
+    <div class="form-section">
+        <div class="card-title"><span class="card-step">01</span> Créneau du cours</div>
+        <div class="form-grid">
+            <div class="field">
+                <label for="jour">Jour</label>
+                <select id="jour" name="jour" required>
+                    <option value="">Choisir un jour</option>
+                    <option>Lundi</option>
+                    <option>Mardi</option>
+                    <option>Mercredi</option>
+                    <option>Jeudi</option>
+                    <option>Vendredi</option>
+                    <option>Samedi</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="horaire">Horaire</label>
+                <select id="horaire" name="horaire" required>
+                    <option value="">Choisir un horaire</option>
+                    <option>08:00 - 10:00</option>
+                    <option>10:00 - 12:00</option>
+                    <option>13:00 - 15:00</option>
+                    <option>15:00 - 17:00</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Rappel du cours déjà programmé à ce créneau -->
+        <div id="etat-vide" class="info-box">
+            Choisissez un jour et un horaire pour vérifier si un cours est déjà programmé.
+        </div>
+        <div id="etat-libre" class="info-box success" hidden>
+            <strong>Créneau libre</strong>
+            <p>Aucun cours n'est programmé à ce moment pour cette classe.</p>
+        </div>
+        <div id="etat-occupe" class="info-box warning" hidden>
+            <strong>Créneau déjà occupé</strong>
+            <p><span id="occ-matiere"></span><br /><span id="occ-prof"></span></p>
+            <p class="muted">Si vous continuez, ce cours sera remplacé.</p>
+        </div>
+    </div>
+
+    <!-- Section 2 : matière et enseignant -->
+    <div class="form-section">
+        <div class="card-title"><span class="card-step">02</span> Matière et enseignant</div>
+        <div class="form-grid">
+            <div class="field">
+                <label for="matiere">Matière</label>
+                <select id="matiere" name="matiere" required>
+                    <option value="">Choisir une matière</option>
+                    <option value="Algorithmique" data-enseignant="Pr. Maria Ngo">Algorithmique</option>
+                    <option value="Mathématiques générales" data-enseignant="Dr. Paul Kamga">Mathématiques générales</option>
+                    <option value="Introduction à l'informatique" data-enseignant="Dr. Alain Tchouni">Introduction à l'informatique</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="enseignant">Enseignant responsable</label>
+                <input id="enseignant" name="enseignant" type="text" readonly placeholder="Rempli automatiquement" />
+            </div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a class="btn btn-outline" asp-action="Programmer">Retour</a>
+        <button type="submit" class="btn btn-primary">Continuer</button>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        // Cours déjà programmés (données fictives écrites en dur)
+        const creneaux = [
+            { Jour: "Lundi", Horaire: "08:00 - 10:00", Matiere: "Algorithmique",           Enseignant: "Pr. Maria Ngo" },
+            { Jour: "Mardi", Horaire: "10:00 - 12:00", Matiere: "Mathématiques générales", Enseignant: "Dr. Paul Kamga" },
+            { Jour: "Jeudi", Horaire: "13:00 - 15:00", Matiere: "Introduction à l'informatique", Enseignant: "Dr. Alain Tchouni" }
+        ];
+
+        const jour = document.getElementById("jour");
+        const horaire = document.getElementById("horaire");
+        const matiere = document.getElementById("matiere");
+        const enseignant = document.getElementById("enseignant");
+
+        const etatVide = document.getElementById("etat-vide");
+        const etatLibre = document.getElementById("etat-libre");
+        const etatOccupe = document.getElementById("etat-occupe");
+
+        // Enseignant automatique selon la matière
+        matiere.addEventListener("change", () => {
+            const option = matiere.options[matiere.selectedIndex];
+            enseignant.value = option.dataset.enseignant ?? "";
+        });
+
+        // Rappel du cours déjà programmé au créneau choisi
+        function verifierCreneau() {
+            etatVide.hidden = true;
+            etatLibre.hidden = true;
+            etatOccupe.hidden = true;
+
+            if (!jour.value || !horaire.value) {
+                etatVide.hidden = false;
+                return;
+            }
+
+            const trouve = creneaux.find(c => c.Jour === jour.value && c.Horaire === horaire.value);
+            if (trouve) {
+                document.getElementById("occ-matiere").textContent = trouve.Matiere;
+                document.getElementById("occ-prof").textContent = trouve.Enseignant;
+                etatOccupe.hidden = false;
+            } else {
+                etatLibre.hidden = false;
+            }
+        }
+
+        jour.addEventListener("change", verifierCreneau);
+        horaire.addEventListener("change", verifierCreneau);
+    </script>
+}

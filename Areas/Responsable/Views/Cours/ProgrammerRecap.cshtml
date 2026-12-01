@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Récapitulatif";
+
+    var classe = Context.Request.Query["classe"].ToString();
+    if (string.IsNullOrEmpty(classe)) { classe = "L1-FR"; }
+}
+
+<div class="page-eyebrow">E-Académie · Programmation</div>
+<h1 class="page-title">Récapitulatif</h1>
+<p class="page-subtitle">Vérifiez les informations avant de valider la programmation.</p>
+
+<partial name="_Etapes" model="3" />
+
+<div class="card recap-card">
+    <dl class="summary-list">
+        <div><dt>Classe</dt><dd>@classe</dd></div>
+        <div><dt>Jour</dt><dd>Lundi</dd></div>
+        <div><dt>Horaire</dt><dd>08:00 - 10:00</dd></div>
+        <div><dt>Matière</dt><dd>Algorithmique</dd></div>
+        <div><dt>Enseignant</dt><dd>Pr. Maria Ngo</dd></div>
+    </dl>
+
+    @* Message affiché quand le créneau était déjà occupé : à retirer si le créneau est libre *@
+    <div class="info-box warning">
+        <strong>Ce créneau était déjà occupé</strong>
+        <p>Le cours suivant sera remplacé : Mathématiques générales (Dr. Paul Kamga)</p>
+    </div>
+</div>
+
+<div class="actions">
+    <button type="button" class="btn btn-outline" onclick="history.back()">Modifier</button>
+    <a class="btn btn-primary" asp-action="ProgrammerConfirmation" asp-route-classe="@classe">
+        Valider la programmation
+    </a>
+</div>

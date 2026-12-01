@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Cours programmé";
+
+    var classe = Context.Request.Query["classe"].ToString();
+    if (string.IsNullOrEmpty(classe)) { classe = "L1-FR"; }
+}
+
+<partial name="_Etapes" model="4" />
+
+<div class="card confirm-card">
+    <div class="confirm-icon"><i class="bi bi-check-lg"></i></div>
+    <h1 class="page-title">Cours programmé</h1>
+    <p class="page-subtitle">
+        <strong>Algorithmique</strong> est programmé pour la classe <strong>@classe</strong>,
+        le Lundi de 08:00 - 10:00, avec Pr. Maria Ngo.
+    </p>
+    <div class="actions center">
+        <a class="btn btn-outline" asp-controller="EmploiTemps" asp-action="Modifier">Voir l'emploi du temps</a>
+        <a class="btn btn-primary" asp-action="Programmer">Programmer un autre cours</a>
+    </div>
+</div>
