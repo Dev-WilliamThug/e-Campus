@@ -1,44 +1,39 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace ECampus.Area.Etudiant.Controllers
+namespace ECampus.Areas.Etudiant.Controllers
 {
     [Area("Etudiant")]
-    [Route("Etudiant/[controller]/[action]")]
+    [Route("Etudiant/[action]")]
     public class EtudiantController : Controller
     {
-        // GET: Etudiant/Etudiant/Index (tab de bord)
-        public IActionResult Index()
-        {
-            ViewData["Title"] = "Tableau de bord Etudiant";
-            return View();
-        }
+        // GET: /Etudiant/Index
+        public IActionResult Index() => Page("Tableau de bord");
 
-        public IActionResult EAcademie()
-        {
-            ViewData["Title"] = "e-Academie";
-            return View();
-        }
+        // GET: /Etudiant/EAcademie
+        public IActionResult EAcademie() => Page("e-Académie");
 
-        //GET: /Etudiant/Etudiant/ETextBook
-        public IActionResult ETextBook()
-        {
-            ViewData["Title"] = "e-TextBook";
-            return View();
-        }
+        // GET: /Etudiant/ETextBook
+        public IActionResult ETextBook() => Page("e-TextBook");
 
-        //GET: /Etudiant/Etudiant/EPresence
-        public IActionResult EPresence()
-        {
-            ViewData["Title"] = "e-Presence";
-            return View();
-        }
+        // GET: /Etudiant/EPresence
+        public IActionResult EPresence() => Page("e-Présence");
 
-        //GET: /Etudiant/Etudiant/EBabillard
-        public IActionResult EBabillard()
+        // GET: /Etudiant/EBabillard
+        public IActionResult EBabillard() => Page("e-Babillard");
+
+        // GET: /Etudiant/Notifications
+        public IActionResult Notifications() => Page("Notifications");
+
+        // GET: /Etudiant/Profil
+        public IActionResult Profil() => Page("Mon profil");
+
+        // GET: /Etudiant/Parametres
+        public IActionResult Parametres() => Page("Paramètres");
+
+        private IActionResult Page(string titre)
         {
-            ViewData["Title"] = "e-Babillard";
+            ViewData["Title"] = titre;
             return View();
         }
     }
-
 }
