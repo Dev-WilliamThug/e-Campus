@@ -213,3 +213,62 @@ body.is-archive .topbar { border-bottom-color: #fde68a; }
     .welcome__icon { display: none; }
     .welcome h2 { font-size: 1.4rem; }
 }
+
+/* ===== e-Académie ===== */
+.tabs-e { display: flex; gap: 6px; overflow-x: auto; border-bottom: 1px solid var(--ec-border); margin-bottom: 20px; }
+.tab-e {
+    min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--ec-muted); font-weight: 500; white-space: nowrap;
+    border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.tab-e:hover { color: var(--ec-text); }
+.tab-e[aria-selected="true"] { color: var(--ec-primary); border-bottom-color: var(--ec-primary); font-weight: 600; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+.toolbar--between { justify-content: space-between; }
+.toolbar .btn, .toolbar .form-control, .toolbar .form-select { min-height: 44px; border-radius: 12px; }
+.search-e { position: relative; flex: 1; min-width: 220px; }
+.search-e i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ec-muted); }
+.search-e .form-control { padding-left: 40px; }
+.select-filtre { width: auto; min-width: 190px; }
+.note-demo { color: var(--ec-muted); font-size: .85rem; }
+.card-e--flush { padding: 8px 20px; }
+.card-e--flush .row-item:first-child { padding-top: 12px; }
+.card-e__title { font-size: 1.05rem; font-weight: 600; margin-bottom: 12px; }
+
+.course { border-top: 4px solid var(--ec-primary); height: 100%; display: flex; flex-direction: column; gap: 10px; }
+.course__top { display: flex; justify-content: space-between; align-items: center; }
+.course__title { font-size: 1.15rem; font-weight: 600; margin: 0; }
+.course__teacher { display: flex; align-items: center; gap: 8px; color: #334155; }
+.course__desc { color: var(--ec-muted); margin: 0; flex: 1; }
+.course__hours { display: flex; justify-content: space-between; font-size: .875rem; color: #334155; }
+.course__foot { margin-top: 4px; }
+.avatar-sm { width: 30px; height: 30px; font-size: .7rem; }
+.progress-e { height: 8px; border-radius: 999px; background: #e2e8f0; }
+.progress-e .progress-bar { background: var(--ec-primary); border-radius: 999px; }
+
+.detail-head { color: #fff; border-radius: 18px; padding: 24px 28px; margin-bottom: 20px; }
+.detail-head h2 { font-size: 1.6rem; font-weight: 700; margin: 4px 0 8px; }
+.detail-head__meta { margin: 0; opacity: .85; font-weight: 500; }
+.list-check { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; }
+.list-check i { color: var(--ec-accent); }
+.teacher-card { display: flex; gap: 12px; align-items: center; }
+.teacher-card .avatar-sm { width: 46px; height: 46px; font-size: .95rem; }
+
+.week { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.day { background: var(--ec-card); border: 1px solid var(--ec-border); border-radius: var(--ec-radius); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.day.is-today { border-color: var(--ec-primary); box-shadow: 0 0 0 2px rgba(37, 99, 235, .15); }
+.day__title { font-size: .9rem; font-weight: 600; margin: 0 0 4px; }
+.lesson { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-left: 4px solid var(--ec-primary); background: #f8fafc; border-radius: 8px; font-size: .85rem; }
+.lesson small { color: var(--ec-muted); }
+.lesson__time { font-weight: 600; color: var(--ec-primary-dark); }
+
+.alert-info-e, .alert-warn-e { display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; font-size: .9rem; }
+.alert-info-e { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+.alert-warn-e { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+.empty-block { text-align: center; padding: 28px 12px; color: var(--ec-muted); }
+.empty-block i { font-size: 1.8rem; }
+
+@media (max-width: 1199.98px) { .week { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767.98px) { .week { grid-template-columns: 1fr; } }
+
+[hidden] { display: none !important; }

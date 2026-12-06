@@ -1,1 +1,81 @@
-<partial name="_EnConstruction" />
+@{
+    var urlTextBook = Url.Action("ETextBook", "Etudiant", new { area = "Etudiant" });
+}
+
+<div id="academie" data-url-ETextBook="@urlTextBook">
+
+    <!-- Onglets -->
+    <div id="barreOnglets" class="tabs-e" role="tablist" aria-label="Sections e-Académie">
+        <button type="button" role="tab" class="tab-e" id="tab-enseignements" aria-controls="panneau-enseignements" aria-selected="true" data-onglet="enseignements">Mes enseignements</button>
+        <button type="button" role="tab" class="tab-e" id="tab-emploi-du-temps" aria-controls="panneau-emploi-du-temps" aria-selected="false" tabindex="-1" data-onglet="emploi-du-temps">Emploi du temps</button>
+        <button type="button" role="tab" class="tab-e" id="tab-ressources" aria-controls="panneau-ressources" aria-selected="false" tabindex="-1" data-onglet="ressources">Ressources</button>
+        <button type="button" role="tab" class="tab-e" id="tab-cours-en-ligne" aria-controls="panneau-cours-en-ligne" aria-selected="false" tabindex="-1" data-onglet="cours-en-ligne">Cours en ligne</button>
+    </div>
+
+    <!-- A. Mes enseignements -->
+    <section id="panneau-enseignements" role="tabpanel" aria-labelledby="tab-enseignements" tabindex="0">
+        <div class="toolbar">
+            <label for="rechercheEns" class="visually-hidden">Rechercher un enseignement</label>
+            <div class="search-e">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input id="rechercheEns" type="search" class="form-control" placeholder="Rechercher par enseignement, code ou enseignant" data-reset-annee />
+            </div>
+        </div>
+        <div id="listeEnseignements" class="row g-3"></div>
+    </section>
+
+    <!-- C. Emploi du temps -->
+    <section id="panneau-emploi-du-temps" role="tabpanel" aria-labelledby="tab-emploi-du-temps" tabindex="0" hidden>
+        <div class="toolbar toolbar--between">
+            <div class="btn-group" role="group" aria-label="Navigation entre les semaines">
+                <button type="button" class="btn btn-outline-secondary" id="semainePrec"><i class="bi bi-chevron-left" aria-hidden="true"></i> Semaine précédente</button>
+                <button type="button" class="btn btn-outline-secondary" id="semaineRef">Semaine de référence</button>
+                <button type="button" class="btn btn-outline-secondary" id="semaineSuiv">Semaine suivante <i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            </div>
+            <strong id="titreSemaine" aria-live="polite"></strong>
+        </div>
+        <div id="alertesEdt"></div>
+        <div id="grilleEdt" class="week"></div>
+    </section>
+
+    <!-- D. Ressources pédagogiques -->
+    <section id="panneau-ressources" role="tabpanel" aria-labelledby="tab-ressources" tabindex="0" hidden>
+        <div class="toolbar">
+            <div class="search-e">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <label for="rechTitre" class="visually-hidden">Rechercher par titre</label>
+                <input id="rechTitre" type="search" class="form-control" placeholder="Rechercher par titre" data-reset-annee />
+            </div>
+            <label for="filtreEns" class="visually-hidden">Filtrer par enseignement</label>
+            <select id="filtreEns" class="form-select select-filtre" data-reset-annee></select>
+            <label for="filtreFormat" class="visually-hidden">Filtrer par format</label>
+            <select id="filtreFormat" class="form-select select-filtre" data-reset-annee>
+                <option value="">Tous les formats</option>
+                <option value="PDF">PDF</option>
+                <option value="DOCX">DOCX</option>
+                <option value="PPTX">PPTX</option>
+            </select>
+        </div>
+        <p class="note-demo"><i class="bi bi-info-circle" aria-hidden="true"></i> Les téléchargements génèrent des fichiers texte de démonstration, et non des documents universitaires officiels.</p>
+        <div id="listeRessources" class="card-e card-e--flush"></div>
+    </section>
+
+    <!-- E. Cours en ligne -->
+    <section id="panneau-cours-en-ligne" role="tabpanel" aria-labelledby="tab-cours-en-ligne" tabindex="0" hidden>
+        <div class="alert-info-e" role="note">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            <span>Espaces pédagogiques en consultation : aucun cours en direct ni visioconférence.</span>
+        </div>
+        <div id="listeCours" class="row g-3"></div>
+    </section>
+
+    <!-- B. Détail d'un enseignement -->
+    <section id="panneau-detail" aria-label="Détail de l'enseignement" hidden></section>
+</div>
+
+@section Scripts {
+    <script src="~/js/etudiant-data.js" asp-append-version="true"></script>
+    <script src="~/js/academie-data.js" asp-append-version="true"></script>
+    <script src="~/js/etudiant-ui.js" asp-append-version="true"></script>
+    <script src="~/js/academie.js" asp-append-version="true"></script>
+}
