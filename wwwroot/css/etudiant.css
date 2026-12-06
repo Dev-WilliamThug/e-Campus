@@ -144,3 +144,72 @@ body {
 }
 .alert-archive[hidden] { display: none; }
 body.is-archive .topbar { border-bottom-color: #fde68a; }
+
+/* ===== Tableau de bord ===== */
+.welcome {
+    position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(120deg, var(--ec-primary-dark), #1d4ed8); color: #fff;
+    border-radius: 18px; padding: 28px 32px; margin-bottom: 24px;
+}
+.welcome h2 { font-size: 1.75rem; font-weight: 700; margin: 4px 0 6px; }
+.welcome__eyebrow { margin: 0; font-size: .85rem; opacity: .8; text-transform: uppercase; letter-spacing: .04em; }
+.welcome__msg { margin: 0 0 14px; opacity: .9; }
+.welcome__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.welcome__tags li { background: rgba(255, 255, 255, .15); border-radius: 999px; padding: 5px 12px; font-size: .85rem; }
+.welcome__icon { font-size: 6rem; opacity: .25; }
+
+.stat {
+    display: flex; align-items: center; gap: 14px; padding: 18px; height: 100%; text-decoration: none; color: var(--ec-text);
+    background: var(--ec-card); border: 1px solid var(--ec-border); border-radius: var(--ec-radius); box-shadow: var(--ec-shadow);
+    transition: transform .15s, box-shadow .15s;
+}
+.stat:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, .08); color: var(--ec-text); }
+.stat__icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 1.4rem; flex-shrink: 0; }
+.ind-ens { background: #dbeafe; color: #1d4ed8; }
+.ind-pres { background: #ccfbf1; color: #0f766e; }
+.ind-trav { background: #fef3c7; color: #b45309; }
+.stat__body { display: flex; flex-direction: column; line-height: 1.2; flex: 1; }
+.stat__value { font-size: 1.6rem; font-weight: 700; }
+.stat__label { font-weight: 500; }
+.stat__detail { color: var(--ec-muted); }
+.stat__go { color: var(--ec-muted); }
+
+.card-e__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.card-e__head h3 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+.card-e .btn-sm { min-height: 36px; display: inline-flex; align-items: center; }
+
+.empty-line { color: var(--ec-muted); margin: 0 0 6px; }
+
+.slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.slot { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--ec-border); border-radius: 12px; flex-wrap: wrap; }
+.slot.is-next { border-color: var(--ec-primary); background: #eff6ff; }
+.slot__time { font-weight: 600; color: var(--ec-primary-dark); min-width: 110px; }
+.slot__body { display: flex; flex-direction: column; flex: 1; min-width: 160px; }
+.slot__body small { color: var(--ec-muted); }
+
+.row-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--ec-border); }
+.row-item:first-child { border-top: 0; padding-top: 0; }
+.row-item__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.row-item__title { font-size: .95rem; font-weight: 600; margin: 2px 0; }
+.row-link { text-decoration: none; color: inherit; }
+.row-link:hover .row-item__title { color: var(--ec-primary); }
+.file-icon { font-size: 1.5rem; color: var(--ec-primary); }
+
+.pill { display: inline-block; align-self: flex-start; padding: 2px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+.pill-blue, .bg-blue { background: #dbeafe; color: #1e40af; }
+.bg-teal { background: #ccfbf1; color: #0f766e; }
+.bg-violet { background: #ede9fe; color: #5b21b6; }
+.bg-amber { background: #fef3c7; color: #92400e; }
+.bg-slate { background: #e2e8f0; color: #334155; }
+
+.task__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.task__actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.task__actions .btn { min-height: 44px; }
+.rappel-date { max-width: 170px; min-height: 44px; }
+.reminder { color: #0f766e; margin: 0 0 12px; }
+
+@media (max-width: 575.98px) {
+    .welcome { padding: 20px; }
+    .welcome__icon { display: none; }
+    .welcome h2 { font-size: 1.4rem; }
+}

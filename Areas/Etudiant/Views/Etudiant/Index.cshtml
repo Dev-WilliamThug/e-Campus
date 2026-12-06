@@ -1,9 +1,99 @@
-<div class="row g-4">
-    <div class="col-12">
-        <div class="card-e empty-state">
-            <i class="bi bi-grid-1x2" aria-hidden="true"></i>
-            <h2>Bonjour, Aïcha</h2>
-            <p>Le tableau de bord complet sera ajouté dans la fonctionnalité « dashboard ».</p>
+@{
+    // URLs transmises au JavaScript du tableau de bord
+    var urlAcademie = Url.Action("EAcademie", "Etudiant", new { area = "Etudiant" });
+    var urlTextBook = Url.Action("ETextBook", "Etudiant", new { area = "Etudiant" });
+    var urlPresence = Url.Action("EPresence", "Etudiant", new { area = "Etudiant" });
+    var urlBabillard = Url.Action("EBabillard", "Etudiant", new { area = "Etudiant" });
+    var urlNotifications = Url.Action("Notifications", "Etudiant", new { area = "Etudiant" });
+}
+
+<div id="dashboard"
+     data-url-EAcademie="@urlAcademie" data-url-ETextBook="@urlTextBook" data-url-EPresence="@urlPresence"
+     data-url-EBabillard="@urlBabillard" data-url-Notifications="@urlNotifications">
+
+    <!-- Bannière de bienvenue -->
+    <section class="welcome" aria-labelledby="titreBienvenue">
+        <div class="welcome__text">
+            <p class="welcome__eyebrow">Votre espace étudiant · <span data-annee-label>2026-2027</span></p>
+            <h2 id="titreBienvenue">Bonjour, Aïcha</h2>
+            <p class="welcome__msg">Chaque séance suivie vous rapproche de votre diplôme. Bonne journée d'étude !</p>
+            <ul class="welcome__tags">
+                <li><i class="bi bi-mortarboard" aria-hidden="true"></i> <span data-niveau>Licence 3</span></li>
+                <li><i class="bi bi-cpu" aria-hidden="true"></i> Informatique</li>
+                <li><i class="bi bi-people" aria-hidden="true"></i> Groupe A</li>
+                <li><i class="bi bi-person-vcard" aria-hidden="true"></i> ETU-2024-0186</li>
+            </ul>
+        </div>
+        <i class="bi bi-mortarboard-fill welcome__icon" aria-hidden="true"></i>
+    </section>
+
+    <!-- Indicateurs rapides -->
+    <section class="row g-3 mb-4" aria-label="Indicateurs rapides" id="indicateurs"></section>
+
+    <div class="row g-4">
+        <div class="col-12 col-xl-7">
+            <section class="card-e mb-4" aria-labelledby="titreEdt">
+                <div class="card-e__head">
+                    <h3 id="titreEdt">Emploi du temps du jour</h3>
+                    <a class="btn btn-sm btn-outline-secondary" data-lien="EAcademie" href="@urlAcademie#emploi-du-temps">Emploi du temps complet</a>
+                </div>
+                <div id="edtJour"></div>
+            </section>
+
+            <section class="card-e mb-4" aria-labelledby="titreAnnonces">
+                <div class="card-e__head">
+                    <h3 id="titreAnnonces">Dernières annonces</h3>
+                    <a class="btn btn-sm btn-outline-secondary" href="@urlBabillard">Tout voir</a>
+                </div>
+                <div id="annonces"></div>
+            </section>
+
+            <section class="card-e" aria-labelledby="titreDocs">
+                <div class="card-e__head">
+                    <h3 id="titreDocs">Derniers documents</h3>
+                    <a class="btn btn-sm btn-outline-secondary" href="@urlAcademie#ressources">Bibliothèque</a>
+                </div>
+                <div id="documents"></div>
+            </section>
+        </div>
+
+        <div class="col-12 col-xl-5">
+            <section class="card-e mb-4" aria-labelledby="titreTravail">
+                <div class="card-e__head">
+                    <h3 id="titreTravail">Travaux à venir</h3>
+                    <a class="btn btn-sm btn-outline-secondary" href="@urlTextBook#travaux">Tous mes travaux</a>
+                </div>
+                <div id="travail"></div>
+            </section>
+
+            <section class="card-e" aria-labelledby="titreNotifs">
+                <div class="card-e__head">
+                    <h3 id="titreNotifs">Notifications récentes</h3>
+                    <a class="btn btn-sm btn-outline-secondary" href="@urlNotifications">Centre de notifications</a>
+                </div>
+                <div id="notifications"></div>
+            </section>
         </div>
     </div>
 </div>
+
+<!-- Fenêtre modale : détail d'une annonce -->
+<div class="modal fade" id="modalAnnonce" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modalAnnonceTitre" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="modalAnnonceTitre"></h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body" id="modalAnnonceCorps"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/etudiant-data.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+}
