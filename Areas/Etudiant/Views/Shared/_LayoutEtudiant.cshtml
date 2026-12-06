@@ -146,6 +146,11 @@
                     </div>
                 </nav>
 
+                <div class="alert-archive" data-archive-banner role="status" hidden>
+                    <i class="bi bi-archive" aria-hidden="true"></i>
+                    <span>Vous consultez une année antérieure : les données sont archivées, en lecture seule.</span>
+                </div>
+
                 @RenderBody()
             </main>
 
@@ -160,6 +165,7 @@
     </div>
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/etudiant.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
