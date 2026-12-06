@@ -22,9 +22,9 @@
     var derniers = {
         "2026-2027": [
             { chapitre: "Architecture des composants", date: "2026-12-02" },
-            { chapitre: "Normalisation et formes normales", date: "2026-12-03" },
+            { chapitre: "Normalisation et formes normales", date: "2026-12-02" },
             { chapitre: "Parcours et théorie des graphes", date: "2026-12-01" },
-            { chapitre: "Diagrammes de séquence UML", date: "2026-12-04" }
+            { chapitre: "Diagrammes de séquence UML", date: "2026-12-03" }
         ],
         "2025-2026": [
             { chapitre: "Déploiement d'une application", date: "2026-06-10" },

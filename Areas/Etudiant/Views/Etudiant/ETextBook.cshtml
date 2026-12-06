@@ -1,1 +1,62 @@
-<partial name="_EnConstruction" />
+<div id="textbook">
+
+    <!-- Onglets -->
+    <div id="barreOnglets" class="tabs-e" role="tablist" aria-label="Sections e-TextBook">
+        <button type="button" role="tab" class="tab-e" id="tab-cahiers" aria-controls="panneau-cahiers" aria-selected="true" data-onglet="cahiers">Cahiers de texte</button>
+        <button type="button" role="tab" class="tab-e" id="tab-seances" aria-controls="panneau-seances" aria-selected="false" tabindex="-1" data-onglet="seances">Historique des séances</button>
+        <button type="button" role="tab" class="tab-e" id="tab-travaux" aria-controls="panneau-travaux" aria-selected="false" tabindex="-1" data-onglet="travaux">Mes travaux à faire</button>
+    </div>
+
+    <!-- A. Cahiers de texte -->
+    <section id="panneau-cahiers" role="tabpanel" aria-labelledby="tab-cahiers" tabindex="0">
+        <div id="listeCahiers" class="row g-3"></div>
+    </section>
+
+    <!-- B. Historique des séances -->
+    <section id="panneau-seances" role="tabpanel" aria-labelledby="tab-seances" tabindex="0" hidden>
+        <div class="toolbar">
+            <div class="search-e">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <label for="rechChapitre" class="visually-hidden">Rechercher par chapitre</label>
+                <input id="rechChapitre" type="search" class="form-control" placeholder="Rechercher par chapitre" data-reset-annee />
+            </div>
+            <label for="filtreEns" class="visually-hidden">Filtrer par enseignement</label>
+            <select id="filtreEns" class="form-select select-filtre" data-reset-annee></select>
+            <div class="date-filter">
+                <label for="filtreDate" class="small text-muted">À partir du</label>
+                <input id="filtreDate" type="date" class="form-control" data-reset-annee />
+            </div>
+        </div>
+        <div id="enteteCahier" class="alert-info-e" hidden></div>
+        <div id="listeSeances" class="timeline"></div>
+    </section>
+
+    <!-- C. Mes travaux à faire -->
+    <section id="panneau-travaux" role="tabpanel" aria-labelledby="tab-travaux" tabindex="0" hidden>
+        <div class="alert-info-e" role="note">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            <ul class="notice-list">
+                <li>Aucun travail n'est envoyé à l'enseignant.</li>
+                <li>Aucun contenu officiel n'est modifié.</li>
+                <li>Les rappels ne produisent pas de notification système réelle.</li>
+                <li>Vos données personnelles sont uniquement enregistrées localement, dans ce navigateur.</li>
+            </ul>
+        </div>
+        <div class="toolbar">
+            <div class="btn-group" role="group" aria-label="Filtrer les travaux par statut" id="filtreStatut">
+                <button type="button" class="btn btn-outline-secondary" data-statut="tous" aria-pressed="true">Tous</button>
+                <button type="button" class="btn btn-outline-secondary" data-statut="afaire" aria-pressed="false">À faire</button>
+                <button type="button" class="btn btn-outline-secondary" data-statut="termine" aria-pressed="false">Terminés</button>
+            </div>
+        </div>
+        <div id="listeTravaux"></div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/etudiant-data.js" asp-append-version="true"></script>
+    <script src="~/js/academie-data.js" asp-append-version="true"></script>
+    <script src="~/js/textbook-data.js" asp-append-version="true"></script>
+    <script src="~/js/etudiant-ui.js" asp-append-version="true"></script>
+    <script src="~/js/textbook.js" asp-append-version="true"></script>
+}
