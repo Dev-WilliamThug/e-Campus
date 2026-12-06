@@ -1,1 +1,143 @@
-<partial name="_EnConstruction" />
+<div id="presence">
+
+    <!-- Onglets -->
+    <div id="barreOnglets" class="tabs-e" role="tablist" aria-label="Sections e-Présence">
+        <button type="button" role="tab" class="tab-e" id="tab-vue-ensemble" aria-controls="panneau-vue-ensemble" aria-selected="true" data-onglet="vue-ensemble">Vue d'ensemble</button>
+        <button type="button" role="tab" class="tab-e" id="tab-historique" aria-controls="panneau-historique" aria-selected="false" tabindex="-1" data-onglet="historique">Historique</button>
+        <button type="button" role="tab" class="tab-e" id="tab-par-enseignement" aria-controls="panneau-par-enseignement" aria-selected="false" tabindex="-1" data-onglet="par-enseignement">Par enseignement</button>
+        <button type="button" role="tab" class="tab-e" id="tab-reclamations" aria-controls="panneau-reclamations" aria-selected="false" tabindex="-1" data-onglet="reclamations">Mes réclamations</button>
+    </div>
+
+    <!-- Filtres partagés par « Historique » et « Par enseignement » -->
+    <div id="filtresPresence" class="toolbar" hidden>
+        <label for="filtreEns" class="visually-hidden">Filtrer par enseignement</label>
+        <select id="filtreEns" class="form-select select-filtre" data-reset-annee></select>
+        <label for="filtrePeriode" class="visually-hidden">Filtrer par période</label>
+        <select id="filtrePeriode" class="form-select select-filtre" data-reset-annee></select>
+    </div>
+
+    <!-- A. Vue d'ensemble -->
+    <section id="panneau-vue-ensemble" role="tabpanel" aria-labelledby="tab-vue-ensemble" tabindex="0">
+        <div id="statsPresence" class="row g-3 mb-4"></div>
+        <div class="row g-4">
+            <div class="col-12 col-lg-6">
+                <section class="card-e h-100" aria-labelledby="titreGraphique">
+                    <h3 class="card-e__title" id="titreGraphique">Taux global de présence</h3>
+                    <div id="graphique" class="donut-wrap"></div>
+                </section>
+            </div>
+            <div class="col-12 col-lg-6">
+                <section class="card-e h-100" aria-labelledby="titreAide">
+                    <h3 class="card-e__title" id="titreAide">Une erreur sur une absence ?</h3>
+                    <ol class="help-steps">
+                        <li>Repérez la séance concernée dans l'onglet « Historique ».</li>
+                        <li>Cliquez sur « Signaler une erreur » et décrivez la situation.</li>
+                        <li>Ajoutez une pièce justificative si vous en avez une.</li>
+                        <li>Suivez l'avancement dans « Mes réclamations ».</li>
+                    </ol>
+                    <p class="text-muted small">Vous ne pouvez jamais modifier directement une présence officielle : seule l'administration peut la corriger.</p>
+                    <button type="button" class="btn btn-primary" data-ouvrir-reclamation>Signaler une erreur</button>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <!-- B. Historique -->
+    <section id="panneau-historique" role="tabpanel" aria-labelledby="tab-historique" tabindex="0" hidden>
+        <div class="card-e card-e--flush">
+            <div class="table-responsive">
+                <table class="table table-e">
+                    <caption class="visually-hidden">Historique des présences</caption>
+                    <thead><tr><th scope="col">Date</th><th scope="col">Enseignement</th><th scope="col">Enseignant</th><th scope="col">Statut</th><th scope="col">Observation</th></tr></thead>
+                    <tbody id="corpsHistorique"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- C. Par enseignement -->
+    <section id="panneau-par-enseignement" role="tabpanel" aria-labelledby="tab-par-enseignement" tabindex="0" hidden>
+        <div class="card-e card-e--flush">
+            <div class="table-responsive">
+                <table class="table table-e">
+                    <caption class="visually-hidden">Synthèse de présence par enseignement</caption>
+                    <thead><tr><th scope="col">Enseignement</th><th scope="col" class="text-end">Séances</th><th scope="col" class="text-end">Absences</th><th scope="col" class="text-end">Retards</th></tr></thead>
+                    <tbody id="corpsSynthese"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- D. Mes réclamations -->
+    <section id="panneau-reclamations" role="tabpanel" aria-labelledby="tab-reclamations" tabindex="0" hidden>
+        <div class="alert-info-e" role="note">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            <ul class="notice-list">
+                <li>La réclamation est une démonstration locale : elle n'est pas transmise à l'administration.</li>
+                <li>L'étudiant ne peut jamais modifier directement une présence officielle.</li>
+            </ul>
+        </div>
+        <div id="confirmation" class="alert-ok-e" role="status" hidden></div>
+        <div class="toolbar toolbar--between">
+            <h3 class="card-e__title mb-0">Suivi de mes réclamations</h3>
+            <button type="button" class="btn btn-primary" data-ouvrir-reclamation>Signaler une erreur</button>
+        </div>
+        <div class="card-e card-e--flush">
+            <div class="table-responsive">
+                <table class="table table-e">
+                    <caption class="visually-hidden">Suivi des réclamations d'absence</caption>
+                    <thead><tr><th scope="col">Séance</th><th scope="col">Enseignement</th><th scope="col">Motif</th><th scope="col">Pièce jointe</th><th scope="col">Envoyée le</th><th scope="col">Statut</th></tr></thead>
+                    <tbody id="corpsReclamations"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Fenêtre modale : réclamation d'absence -->
+<div class="modal fade" id="modalReclamation" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modalReclamationTitre" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <form class="modal-content" id="formReclamation" novalidate>
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="modalReclamationTitre">Signaler une erreur d'absence</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted small">Démonstration locale : cette demande n'est pas transmise à l'administration.</p>
+
+                <div class="mb-3">
+                    <label for="recEns" class="form-label">Enseignement concerné *</label>
+                    <select id="recEns" class="form-select" aria-describedby="erreurEns" required></select>
+                    <div class="field-error" id="erreurEns" hidden></div>
+                </div>
+                <div class="mb-3">
+                    <label for="recDate" class="form-label">Date de la séance *</label>
+                    <input id="recDate" type="date" class="form-control" aria-describedby="erreurDate" required />
+                    <div class="field-error" id="erreurDate" hidden></div>
+                </div>
+                <div class="mb-3">
+                    <label for="recMotif" class="form-label">Motif de la réclamation * <span class="text-muted fw-normal">(20 caractères minimum)</span></label>
+                    <textarea id="recMotif" class="form-control" rows="4" aria-describedby="erreurMotif" required></textarea>
+                    <div class="field-error" id="erreurMotif" hidden></div>
+                </div>
+                <div class="mb-1">
+                    <label for="recFichier" class="form-label">Pièce justificative <span class="text-muted fw-normal">(facultative : PDF, PNG, JPG ou JPEG)</span></label>
+                    <input id="recFichier" type="file" class="form-control" accept=".pdf,.png,.jpg,.jpeg" aria-describedby="erreurFichier" />
+                    <div class="field-error" id="erreurFichier" hidden></div>
+                    <div class="form-text">Seul le nom du fichier est conservé : il n'est pas téléversé.</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="submit" class="btn btn-primary">Envoyer la réclamation</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/etudiant-data.js" asp-append-version="true"></script>
+    <script src="~/js/presence-data.js" asp-append-version="true"></script>
+    <script src="~/js/etudiant-ui.js" asp-append-version="true"></script>
+    <script src="~/js/presence.js" asp-append-version="true"></script>
+}
