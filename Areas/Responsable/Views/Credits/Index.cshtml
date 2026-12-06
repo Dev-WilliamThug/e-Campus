@@ -1,0 +1,181 @@
+@{
+    ViewData["Title"] = "Consommation des crédits";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/credits.css" asp-append-version="true" />
+}
+
+<div class="page-eyebrow">E-TextBook · Crédits</div>
+<h1 class="page-title">Consommation des crédits</h1>
+<p class="page-subtitle">
+    Suivez la consommation des crédits horaires d'un enseignement et consultez les informations de son enseignant.
+</p>
+
+<!-- Barre d'étapes (remplie par le JS) -->
+<ol class="stepper" id="etapes">
+    <li class="step"><span class="step-num">1</span><span class="step-label">Classe</span></li>
+    <li class="step"><span class="step-num">2</span><span class="step-label">Matière</span></li>
+    <li class="step"><span class="step-num">3</span><span class="step-label">Rapport</span></li>
+</ol>
+
+<!-- ÉTAPE 1 : choix de la classe -->
+<section id="etape-1">
+    <h2 class="step-heading" id="titre-1" tabindex="-1">Choisissez une classe</h2>
+    <div id="liste-classes"></div>
+</section>
+
+<!-- ÉTAPE 2 : choix de la matière -->
+<section id="etape-2" hidden>
+    <div class="crumb">
+        <button type="button" class="link-button" id="retour-classes">
+            <i class="bi bi-arrow-left"></i>&nbsp;Changer de classe
+        </button>
+    </div>
+    <h2 class="step-heading" id="titre-2" tabindex="-1">
+        Choisissez une matière · <span id="nom-classe"></span>
+    </h2>
+    <div class="grid-2" id="liste-matieres"></div>
+
+    <div class="card empty-card" id="matieres-vide" hidden>
+        <i class="bi bi-journal-x"></i>
+        <p><strong>Aucune matière n'est programmée pour cette classe.</strong></p>
+        <p class="muted">Programmez un cours pour cette classe afin de suivre sa consommation de crédits.</p>
+    </div>
+</section>
+
+<!-- ÉTAPE 3 : rapport de suivi -->
+<section id="etape-3" hidden>
+    <div class="crumb">
+        <button type="button" class="link-button" id="retour-matieres">
+            <i class="bi bi-arrow-left"></i>&nbsp;Changer de matière
+        </button>
+    </div>
+
+    <!-- Identité de l'enseignement -->
+    <div class="card rapport-entete">
+        <div>
+            <div class="entete-ligne">
+                <h2 class="step-heading nom-matiere" id="titre-3" tabindex="-1" style="margin:0"></h2>
+                <span class="code-tag" id="r-code"></span>
+            </div>
+            <div class="entete-meta">
+                <span><i class="bi bi-people"></i> <span id="r-classe"></span></span>
+                <span><i class="bi bi-person-badge"></i> <span id="r-prof"></span></span>
+                <span><i class="bi bi-calendar3"></i> Semestre 1 · 2024-2025</span>
+            </div>
+        </div>
+        <span class="tag" id="r-statut"></span>
+    </div>
+
+    <!-- Les 4 chiffres demandés -->
+    <div class="kpi-grid">
+        <div class="kpi">
+            <div class="kpi-icon blue"><i class="bi bi-hourglass"></i></div>
+            <div class="kpi-body">
+                <span class="kpi-label">Crédits alloués</span>
+                <strong class="kpi-value" id="k-alloue"></strong>
+                <span class="kpi-sub">Volume horaire du semestre</span>
+            </div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-icon orange"><i class="bi bi-hourglass-split"></i></div>
+            <div class="kpi-body">
+                <span class="kpi-label">Crédits consommés</span>
+                <strong class="kpi-value" id="k-consomme"></strong>
+                <span class="kpi-sub" id="k-consomme-sub"></span>
+            </div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-icon green"><i class="bi bi-journal-check"></i></div>
+            <div class="kpi-body">
+                <span class="kpi-label">Séances faites</span>
+                <strong class="kpi-value" id="k-faites"></strong>
+                <span class="kpi-sub" id="k-faites-sub"></span>
+            </div>
+        </div>
+        <div class="kpi">
+            <div class="kpi-icon purple"><i class="bi bi-calendar-event"></i></div>
+            <div class="kpi-body">
+                <span class="kpi-label">Séances restantes</span>
+                <strong class="kpi-value" id="k-restantes"></strong>
+                <span class="kpi-sub" id="k-restantes-sub"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progression -->
+    <div class="card progress-big">
+        <div class="progress-top">
+            <div>
+                <span class="kpi-label">Progression de la consommation</span>
+                <div class="progress-pct" id="p-pct"></div>
+            </div>
+            <div class="progress-restant">
+                <span class="kpi-label">Crédits restants</span>
+                <strong id="p-restant"></strong>
+            </div>
+        </div>
+        <div class="bar"><div class="bar-fill" id="p-barre"></div></div>
+        <div class="progress-legend">
+            <span id="p-consomme"></span>
+            <span id="p-alloue"></span>
+        </div>
+    </div>
+
+    <div class="recap-cols">
+        <!-- Enseignant -->
+        <div class="card">
+            <div class="card-head"><h3>Enseignant responsable</h3></div>
+
+            <div class="prof-head">
+                <div class="avatar-lg" id="pr-initiales"></div>
+                <div>
+                    <div class="prof-nom" id="pr-nom"></div>
+                    <div class="prof-titre" id="pr-titre"></div>
+                </div>
+            </div>
+
+            <ul class="contact-list">
+                <li><i class="bi bi-building"></i><span id="pr-dept"></span></li>
+                <li><i class="bi bi-envelope"></i><a id="pr-email"></a></li>
+                <li><i class="bi bi-telephone"></i><a id="pr-tel"></a></li>
+            </ul>
+
+            <h4 class="sub-title">Autres enseignements assurés</h4>
+            <div class="chips" id="pr-autres"></div>
+        </div>
+
+        <!-- Séances effectuées -->
+        <div class="card seances-card">
+            <div class="card-head">
+                <h3>Séances effectuées</h3>
+                <span class="hint-inline" id="s-resume"></span>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>N°</th>
+                            <th>Date</th>
+                            <th class="num">Durée</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tb-faites"></tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">Total</td>
+                            <td class="num" id="s-total"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="info-box" id="s-restantes"></div>
+            <div class="info-box warning" id="s-attente" hidden></div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/credits.js" asp-append-version="true"></script>
+}

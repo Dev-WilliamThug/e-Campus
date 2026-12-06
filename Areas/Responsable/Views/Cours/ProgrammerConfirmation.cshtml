@@ -4,7 +4,9 @@
     var classe = Context.Request.Query["classe"].ToString();
     if (string.IsNullOrEmpty(classe)) { classe = "L1-FR"; }
 }
-
+@section Styles {
+    <link rel="stylesheet" href="~/css/cours.css" asp-append-version="true" />
+}
 <partial name="_Etapes" model="4" />
 
 <div class="card confirm-card">

@@ -2,6 +2,9 @@
 @{
     var etapes = new[] { "Classe", "Créneau et matière", "Récapitulatif" };
 }
+@section Styles {
+    <link rel="stylesheet" href="~/css/cours.css" asp-append-version="true" />
+}
 <ol class="stepper">
     @for (var i = 0; i < etapes.Length; i++)
     {

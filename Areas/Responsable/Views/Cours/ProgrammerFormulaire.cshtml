@@ -5,6 +5,9 @@
     if (string.IsNullOrEmpty(classe)) { classe = "L1-FR"; }
 }
 
+@section Styles {
+    <link rel="stylesheet" href="~/css/cours.css" asp-append-version="true" />
+}
 <div class="page-eyebrow">E-Académie · Programmation</div>
 <h1 class="page-title">Programmer un cours</h1>
 <p class="page-subtitle">Classe sélectionnée : <strong>@classe</strong></p>
