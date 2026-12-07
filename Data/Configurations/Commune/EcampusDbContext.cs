@@ -12,7 +12,7 @@ namespace ECampus.Data
         {
         }
 
-      
+
         public DbSet<Utilisateur> Utilisateurs => Set<Utilisateur>();
 
         // Les autres modules ajouteront ici leurs DbSet (Classes/Academie, TextBook, Presence, Babillard...)
@@ -25,6 +25,13 @@ namespace ECampus.Data
             // (dont UtilisateurConfiguration). Chaque développeur ajoute les siennes
             // dans Data/Configurations/<Module>/ sans toucher à ce fichier.
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(ECampusDbContext).Assembly);
+            foreach (var entity in modelBuilder.Model.GetEntityTypes())
+            {
+                entity.SetTableName(entity.GetTableName()?.ToUpperInvariant());
+
+                foreach (var property in entity.GetProperties())
+                    property.SetColumnName(property.GetColumnName().ToUpperInvariant());
+            }
         }
     }
 }

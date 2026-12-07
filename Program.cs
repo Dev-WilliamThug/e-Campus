@@ -12,8 +12,10 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.SlidingExpiration = true;
         options.AccessDeniedPath = "/Login/AccessDenied";
     });
+
+
 builder.Services.AddDbContext<ECampusDbContext>(options =>
-    options.UseOracle(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseOracle(builder.Configuration.GetConnectionString("ECampus")));
     
 var app = builder.Build();
 
