@@ -15,66 +15,55 @@
 
     <aside class="sidebar">
         <div class="marque">
-            <img class="logo" src="~\img\logo-saint-jean.JPG" alt="Logo Saint Jean" />
-            <div><strong>SAINT JEAN</strong><small>INGÉNIEUR</small></div>
-        </div>
-        <div class="produit"><span class="pastille">e</span>-Campus <small>PORTAIL ENSEIGNANT</small></div>
-
-        <div class="menu-defilant">
-
-            <p class="section">MON ESPACE PÉDAGOGIQUE</p>
-            <nav class="menu">
-                <a class="@Actif("TableauDeBord")" asp-area="Enseignant" asp-controller="TableauDeBord" asp-action="Index"><span class="ico"><partial name="_Icone" model='"accueil"'></partial></span>Tableau de bord</a>
-                <a class="@Actif("Enseignements")" asp-area="Enseignant" asp-controller="Enseignements" asp-action="Index"><span class="ico"><partial name="_Icone" model='"livre"' /></span>Mes enseignements</a>
-                <a class="@Actif("EmploiDuTemps")" asp-area="Enseignant" asp-controller="EmploiDuTemps" asp-action="Index"><span class="ico"><partial name="_Icone" model='"calendrier"' /></span>Mon emploi du temps</a>
-                <a class="@Actif("Ressources")" asp-area="Enseignant" asp-controller="Ressources" asp-action="Index"><span class="ico"><partial name="_Icone" model='"dossier"' /></span>Ressources pédagogiques</a>
-                <a class="@Actif("CoursEnLigne")" asp-area="Enseignant" asp-controller="CoursEnLigne" asp-action="Index"><span class="ico"><partial name="_Icone" model='"ecran"' /></span>Cours en ligne</a>
-                <a class="@Actif("Indisponibilites")" asp-area="Enseignant" asp-controller="Indisponibilites" asp-action="Index"><span class="ico"><partial name="_Icone" model='"indispo"' /></span>Mes indisponibilités</a>
-            </nav>
-
-            <p class="section">SUIVI DES SÉANCES</p>
-            <nav class="menu">
-                <a class="@Actif("Seances")" asp-area="Enseignant" asp-controller="Seances" asp-action="Index"><span class="ico"><partial name="_Icone" model='"crayon"' /></span>Cahier de texte</a>
-                <a class="@Actif("Appel")" asp-area="Enseignant" asp-controller="Appel" asp-action="Index"><span class="ico"><partial name="_Icone" model='"appel"' /></span>Appel</a>
-                <a class="@Actif("RecapHoraire")" asp-area="Enseignant" asp-controller="RecapHoraire" asp-action="Index"><span class="ico"><partial name="_Icone" model='"horloge"' /></span>Récapitulatif horaire</a>
-            </nav>
-
-            <p class="section">COMMUNICATION</p>
-            <nav class="menu">
-                <a class="@Actif("Babillard")" asp-area="Enseignant" asp-controller="Babillard" asp-action="Index"><span class="ico"><partial name="_Icone" model='"babillard"' /></span>Babillard</a>
-            </nav>
-
+            <img class="marque-logo" src="~/img/logo-saint-jean.png" alt="Logo e-Campus" />
+            <div><strong>e-Campus</strong><small>Portail universitaire</small></div>
         </div>
 
-        <div class="bas">
-            <div class="carte-user">
-                <span class="avatar">EN</span>
-                <div><strong>Nom Enseignant</strong><small>Spécialité</small></div>
-            </div>
-            <div class="annee"><small>ANNÉE ACADÉMIQUE</small><strong>2026 — 2027</strong></div>
+        <p class="section">ESPACE ENSEIGNANT</p>
+        <nav class="menu">
+            <a class="@Actif("TableauDeBord")" asp-area="Enseignant" asp-controller="TableauDeBord" asp-action="Index"><partial name="_Icone" model='"accueil"' />Tableau de bord</a>
+            <a class="@Actif("Academie")" asp-area="Enseignant" asp-controller="Academie" asp-action="Index"><partial name="_Icone" model='"academie"' />e-Académie</a>
+            <a class="@Actif("TextBook")" asp-area="Enseignant" asp-controller="TextBook" asp-action="Index"><partial name="_Icone" model='"textbook"' />e-TextBook</a>
+            <a class="@Actif("Presence")" asp-area="Enseignant" asp-controller="Presence" asp-action="Index"><partial name="_Icone" model='"presence"' />e-Présence</a>
+            <a class="@Actif("Babillard")" asp-area="Enseignant" asp-controller="Babillard" asp-action="Index"><partial name="_Icone" model='"babillard"' />e-Babillard</a>
+        </nav>
+
+        <hr class="separateur" />
+        <nav class="menu">
+            <a href="#"><partial name="_Icone" model='"cloche"' />Notifications<span class="compteur">6</span></a>
+            <a href="#"><partial name="_Icone" model='"utilisateur"' />Mon profil</a>
+            <a href="#"><partial name="_Icone" model='"parametres"' />Paramètres</a>
+        </nav>
+
+        <div class="aide">
+            <strong>Votre campus, à portée de main</strong>
+            <p>Un espace dédié à votre activité d'enseignement.</p>
+            <a href="#">Contacter la scolarité →</a>
         </div>
     </aside>
 
-    <div class="contenu">
-        <header class="entete">
-            <div>
-                <small class="ariane">ESPACE ENSEIGNANT / E-ACADÉMIE</small>
-                <h2>@ViewData["Title"]</h2>
-            </div>
-            <input class="recherche" type="search" placeholder="Rechercher un cours ou une ressource" />
-            <button class="cloche" type="button" aria-label="Notifications"><partial name="_Icone" model='"cloche"' /><span class="badge">2</span></button>
-            <details class="profil">
-                <summary><span class="avatar clair">EN</span><span><strong>Nom Enseignant</strong><small>Enseignant</small></span></summary>
-                <div class="menu-profil">
-                    <a href="#"><partial name="_Icone" model='"utilisateur"' />Mon profil</a>
-                    <a href="#" class="danger" ><partial name="_Icone" model='"deconnexion"' />Déconnexion</a>
+    <div class="principal">
+        <header class="barre">
+            <div class="barre-titre">@ViewData["Title"]</div>
+            <div class="barre-droite">
+                <label class="annee-label" for="annee">Année académique</label>
+                <select id="annee" class="select"><option>2026-2027 · En cours</option></select>
+                <button class="cloche" type="button" aria-label="Notifications"><partial name="_Icone" model='"cloche"' /><span class="badge">6</span></button>
+                <div class="user">
+                    <span class="avatar">SM</span>
+                    <div><strong>Dr. Sophie Martin</strong><small>Enseignante · Département Informatique</small></div>
                 </div>
-            </details>
+            </div>
         </header>
 
-        <main class="page">
+        <main class="contenu">
             @RenderBody()
         </main>
+
+        <footer class="pied">
+            <span>© e-Campus · Espace enseignant</span>
+            <span>Données de démonstration · 2026-2027</span>
+        </footer>
     </div>
 </div>
 </body>
