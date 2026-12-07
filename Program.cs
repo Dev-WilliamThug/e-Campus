@@ -15,7 +15,9 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 
 builder.Services.AddDbContext<ECampusDbContext>(options =>
-    options.UseOracle(builder.Configuration.GetConnectionString("ECampus")));
+    options.UseOracle(
+        builder.Configuration.GetConnectionString("ECampus"),
+        o => o.UseOracleSQLCompatibility(OracleSQLCompatibility.DatabaseVersion21)));
     
 var app = builder.Build();
 

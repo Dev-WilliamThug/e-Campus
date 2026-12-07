@@ -9,7 +9,6 @@ namespace ECampus.Data.Configurations.Commune
     {
         public void Configure(EntityTypeBuilder<Utilisateur> builder)
         {
-            builder.ToTable("UTILISATEUR");
 
             // Clé primaire auto-incrémentée 
             builder.HasKey(u => u.Id).HasName("PK_UTILISATEUR");
