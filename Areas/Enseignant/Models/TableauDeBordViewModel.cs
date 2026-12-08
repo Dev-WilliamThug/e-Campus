@@ -1,0 +1,1 @@
+namespace ECampus.Areas.Enseignant.Models;

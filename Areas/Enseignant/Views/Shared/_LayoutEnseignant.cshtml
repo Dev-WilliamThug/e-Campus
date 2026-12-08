@@ -1,0 +1,70 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Actif(string c) => controller == c ? "actif" : "";
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - e-Campus Enseignant</title>
+    <link rel="stylesheet" href="~/css/enseignant.css" asp-append-version="true" />
+</head>
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="marque">
+            <img class="marque-logo" src="~/img/logo-saint-jean.png" alt="Logo e-Campus" />
+            <div><strong>e-Campus</strong><small>Portail universitaire</small></div>
+        </div>
+
+        <p class="section">ESPACE ENSEIGNANT</p>
+        <nav class="menu">
+            <a class="@Actif("TableauDeBord")" asp-area="Enseignant" asp-controller="TableauDeBord" asp-action="Index"><partial name="_Icone" model='"accueil"' />Tableau de bord</a>
+            <a class="@Actif("Academie")" asp-area="Enseignant" asp-controller="Academie" asp-action="Index"><partial name="_Icone" model='"academie"' />e-Académie</a>
+            <a class="@Actif("TextBook")" asp-area="Enseignant" asp-controller="TextBook" asp-action="Index"><partial name="_Icone" model='"textbook"' />e-TextBook</a>
+            <a class="@Actif("Presence")" asp-area="Enseignant" asp-controller="Presence" asp-action="Index"><partial name="_Icone" model='"presence"' />e-Présence</a>
+            <a class="@Actif("Babillard")" asp-area="Enseignant" asp-controller="Babillard" asp-action="Index"><partial name="_Icone" model='"babillard"' />e-Babillard</a>
+        </nav>
+
+        <hr class="separateur" />
+        <nav class="menu">
+            <a href="#"><partial name="_Icone" model='"cloche"' />Notifications<span class="compteur">6</span></a>
+            <a href="#"><partial name="_Icone" model='"utilisateur"' />Mon profil</a>
+            <a href="#"><partial name="_Icone" model='"parametres"' />Paramètres</a>
+        </nav>
+
+        <div class="aide">
+            <strong>Votre campus, à portée de main</strong>
+            <p>Un espace dédié à votre activité d'enseignement.</p>
+            <a href="#">Contacter la scolarité →</a>
+        </div>
+    </aside>
+
+    <div class="principal">
+        <header class="barre">
+            <div class="barre-titre">@ViewData["Title"]</div>
+            <div class="barre-droite">
+                <label class="annee-label" for="annee">Année académique</label>
+                <select id="annee" class="select"><option>2026-2027 · En cours</option></select>
+                <button class="cloche" type="button" aria-label="Notifications"><partial name="_Icone" model='"cloche"' /><span class="badge">6</span></button>
+                <div class="user">
+                    <span class="avatar">SM</span>
+                    <div><strong>Dr. Sophie Martin</strong><small>Enseignante · Département Informatique</small></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="contenu">
+            @RenderBody()
+        </main>
+
+        <footer class="pied">
+            <span>© e-Campus · Espace enseignant</span>
+            <span>Données de démonstration · 2026-2027</span>
+        </footer>
+    </div>
+</div>
+</body>
+</html>
