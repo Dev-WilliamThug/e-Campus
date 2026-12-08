@@ -173,6 +173,7 @@
                 ajouter(el("div", "row-item__body"),
                     el("h4", "row-item__title", doc.titre),
                     el("small", "text-muted", nomEns(doc.ens) + " · " + D.enseignants[doc.ens].nom + " · " + formaterDate(doc.date))),
+                ECampus.preferences().nouveautes && ECampus.estNouveau(doc.date) ? el("span", "pill bg-teal", "Nouveau") : null,
                 el("span", "pill bg-slate", doc.format), b);
             cont.appendChild(item);
         });
@@ -192,7 +193,7 @@
             el("p", "text-muted mb-1", nomEns(t.ens)),
             el("p", "mb-3", "Date limite : " + formaterDate(t.limite)));
 
-        if (rap) {
+        if (rap && ECampus.preferences().rappels) {
             var ligneRappel = ajouter(el("p", "reminder"), el("i", "bi bi-bell"), document.createTextNode(" Rappel personnel : " + formaterDate(rap) + " "));
             var retirer = el("button", "btn btn-link btn-sm p-0", "Supprimer");
             retirer.type = "button"; retirer.disabled = archive;

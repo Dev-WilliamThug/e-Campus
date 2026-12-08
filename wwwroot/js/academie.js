@@ -189,6 +189,7 @@
         var sous = (compact ? "" : annee().enseignements[r.ens].nom + " · " + D.enseignants[r.ens].nom + " · ") + U.formaterDate(r.date);
         return ajouter(ligne, icone(ICONES[r.format] || "bi-file-earmark", "file-icon"),
             ajouter(el("div", "row-item__body"), el("h4", "row-item__title", r.titre), el("small", "text-muted", sous)),
+            ECampus.preferences().nouveautes && ECampus.estNouveau(r.date) ? el("span", "pill bg-teal", "Nouveau") : null,
             el("span", "pill bg-slate", r.format), b);
     }
     function remplirFiltreEns() {

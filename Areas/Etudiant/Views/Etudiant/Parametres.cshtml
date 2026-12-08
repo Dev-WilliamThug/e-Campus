@@ -1,1 +1,54 @@
-<partial name="_EnConstruction" />
+<div class="row g-4">
+    <div class="col-12 col-lg-7">
+        <section class="card-e" aria-labelledby="titrePrefs">
+            <h2 class="card-e__title" id="titrePrefs">Préférences personnelles</h2>
+
+            <div class="pref">
+                <div>
+                    <label class="pref__label" for="prefRappels">Afficher les rappels personnels</label>
+                    <p class="text-muted small mb-0">Montre vos rappels sur le tableau de bord et dans e-TextBook.</p>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="prefRappels" />
+                </div>
+            </div>
+
+            <div class="pref">
+                <div>
+                    <label class="pref__label" for="prefNouveautes">Afficher les nouveautés documentaires</label>
+                    <p class="text-muted small mb-0">Ajoute un badge « Nouveau » sur les documents publiés depuis moins de 30 jours.</p>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="prefNouveautes" />
+                </div>
+            </div>
+
+            <p class="text-success small mb-0 mt-3" id="statutPrefs" role="status" aria-live="polite" hidden>Préférences enregistrées dans ce navigateur.</p>
+        </section>
+    </div>
+
+    <div class="col-12 col-lg-5">
+        <section class="card-e mb-3" aria-labelledby="titreResume">
+            <h2 class="card-e__title" id="titreResume">Résumé · <span data-annee-label>2026-2027</span></h2>
+            <ul class="summary">
+                <li><strong id="nbRappels">0</strong> <span>rappel(s) personnel(s) enregistré(s)</span></li>
+                <li><strong id="nbNouveautes">0</strong> <span>nouveauté(s) documentaire(s) de l'année sélectionnée</span></li>
+            </ul>
+        </section>
+
+        <div class="alert-info-e" role="note">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            <ul class="notice-list">
+                <li>Les préférences sont locales : elles restent dans ce navigateur.</li>
+                <li>Aucun e-mail réel n'est envoyé.</li>
+                <li>Aucune notification système réelle n'est programmée.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/etudiant-data.js" asp-append-version="true"></script>
+    <script src="~/js/academie-data.js" asp-append-version="true"></script>
+    <script src="~/js/parametres.js" asp-append-version="true"></script>
+}

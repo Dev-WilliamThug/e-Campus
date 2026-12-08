@@ -63,6 +63,15 @@
         document.dispatchEvent(new CustomEvent("ecampus:annee-change", { detail: { annee: annee, niveau: ANNEES[annee].niveau } }));
     }
 
+    // Préférences personnelles (locales, communes à toutes les années)
+    var CLE_PREFS = "ecampus:etudiant:preferences";
+    function preferences() {
+        try {
+            var o = JSON.parse(localStorage.getItem(CLE_PREFS) || "{}") || {};
+            return { rappels: o.rappels !== false, nouveautes: o.nouveautes !== false };
+        } catch (e) { return { rappels: true, nouveautes: true }; }
+    }
+
     // API publique pour les autres pages
     window.ECampus = {
         annee: function () { return annee; },
@@ -70,6 +79,13 @@
         estArchive: function () { return !ANNEES[annee].courante; },
         // Clé de stockage séparée par année : ECampus.cle("favoris") -> "ecampus:2025-2026:favoris"
         cle: function (nom) { return "ecampus:" + annee + ":" + nom; },
+        preferences: preferences,
+        enregistrerPreferences: function (p) { try { localStorage.setItem(CLE_PREFS, JSON.stringify(p)); } catch (e) { /* ignoré */ } },
+        // Un document est « nouveau » s'il a été publié il y a 30 jours ou moins
+        estNouveau: function (iso) {
+            var jours = (Date.now() - new Date(iso.slice(0, 10) + "T12:00:00").getTime()) / 86400000;
+            return jours >= 0 && jours <= 30;
+        },
         surChangement: function (fn) { document.addEventListener("ecampus:annee-change", function (e) { fn(e.detail); }); }
     };
 

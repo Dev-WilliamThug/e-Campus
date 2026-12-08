@@ -163,7 +163,7 @@
             el("p", "mb-2", t.description || ""),
             el("p", "small text-muted mb-2", "Publié le " + U.formaterDate(t.publie || t.limite) + " · Date limite : " + U.formaterDate(t.limite)));
 
-        if (rap) {
+        if (rap && ECampus.preferences().rappels) {
             var ligne = ajouter(el("p", "reminder"), icone("bi-bell"), document.createTextNode(" Rappel personnel : " + U.formaterDate(rap) + " "));
             var sup = el("button", "btn btn-link btn-sm p-0", "Supprimer le rappel"); sup.type = "button"; sup.disabled = archive;
             sup.addEventListener("click", function () { var r = rappels(); delete r[t.id]; majListe("rappels", r); rendreTravaux(); });
