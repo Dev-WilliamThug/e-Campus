@@ -309,3 +309,17 @@ body.is-archive .topbar { border-bottom-color: #fde68a; }
 .form-control[aria-invalid="true"], .form-select[aria-invalid="true"] { border-color: #dc2626; }
 .modal-body .form-control, .modal-body .form-select { min-height: 44px; }
 .modal-footer .btn { min-height: 44px; }
+
+/* ===== e-Babillard ===== */
+.btn-favoris { min-height: 44px; border-radius: 12px; }
+.btn-favoris.active { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+.notice { height: 100%; display: flex; flex-direction: column; gap: 4px; }
+.notice__top { display: flex; justify-content: space-between; align-items: center; }
+.notice__title { font-size: 1.05rem; font-weight: 600; margin: 6px 0 2px; }
+.notice__desc { color: #334155; margin-bottom: 8px; }
+.notice__meta { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--ec-muted); font-size: .85rem; flex: 1; align-items: flex-end; margin-bottom: 8px; }
+.btn-fav[aria-pressed="true"] { color: #d97706; border-color: #fcd34d; background: #fffbeb; }
+.event { display: flex; gap: 16px; align-items: flex-start; height: 100%; }
+.event__date { flex-shrink: 0; width: 64px; border-radius: 12px; background: #eff6ff; color: var(--ec-primary-dark); text-align: center; padding: 8px 0; display: flex; flex-direction: column; text-transform: uppercase; }
+.event__date strong { font-size: 1.5rem; line-height: 1; }
+.event__body { flex: 1; min-width: 0; }

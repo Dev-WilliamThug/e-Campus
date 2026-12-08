@@ -1,1 +1,65 @@
-<partial name="_EnConstruction" />
+<div id="babillard">
+
+    <!-- Recherche, catégories et favoris (communs aux trois onglets) -->
+    <div class="toolbar">
+        <div class="search-e">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <label for="rechBabillard" class="visually-hidden">Rechercher par mot-clé</label>
+            <input id="rechBabillard" type="search" class="form-control" placeholder="Rechercher par mot-clé" data-reset-annee />
+        </div>
+        <label for="filtreCategorie" class="visually-hidden">Filtrer par catégorie</label>
+        <select id="filtreCategorie" class="form-select select-filtre" data-reset-annee>
+            <option value="">Toutes les catégories</option>
+            <option>Scolarité</option>
+            <option>Événements</option>
+            <option>Vie du campus</option>
+            <option>Documents</option>
+        </select>
+        <button type="button" id="boutonFavoris" class="btn btn-outline-secondary btn-favoris" aria-pressed="false">
+            <i class="bi bi-star" aria-hidden="true"></i> Mes favoris
+        </button>
+    </div>
+
+    <!-- Onglets -->
+    <div id="barreOnglets" class="tabs-e" role="tablist" aria-label="Sections e-Babillard">
+        <button type="button" role="tab" class="tab-e" id="tab-annonces" aria-controls="panneau-annonces" aria-selected="true" data-onglet="annonces">Annonces</button>
+        <button type="button" role="tab" class="tab-e" id="tab-documents" aria-controls="panneau-documents" aria-selected="false" tabindex="-1" data-onglet="documents">Documents partagés</button>
+        <button type="button" role="tab" class="tab-e" id="tab-evenements" aria-controls="panneau-evenements" aria-selected="false" tabindex="-1" data-onglet="evenements">Événements</button>
+    </div>
+
+    <section id="panneau-annonces" role="tabpanel" aria-labelledby="tab-annonces" tabindex="0">
+        <div id="listeAnnonces" class="row g-3"></div>
+    </section>
+
+    <section id="panneau-documents" role="tabpanel" aria-labelledby="tab-documents" tabindex="0" hidden>
+        <p class="note-demo"><i class="bi bi-info-circle" aria-hidden="true"></i> Les téléchargements génèrent des fichiers texte de démonstration, et non des documents officiels.</p>
+        <div id="listeDocuments" class="card-e card-e--flush"></div>
+    </section>
+
+    <section id="panneau-evenements" role="tabpanel" aria-labelledby="tab-evenements" tabindex="0" hidden>
+        <div id="listeEvenements" class="row g-3"></div>
+    </section>
+</div>
+
+<!-- Fenêtre modale : détail d'une annonce -->
+<div class="modal fade" id="modalAnnonce" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modalAnnonceTitre" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="modalAnnonceTitre"></h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body" id="modalAnnonceCorps"></div>
+            <div class="modal-footer" id="modalAnnoncePied">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/etudiant-data.js" asp-append-version="true"></script>
+    <script src="~/js/babillard-data.js" asp-append-version="true"></script>
+    <script src="~/js/etudiant-ui.js" asp-append-version="true"></script>
+    <script src="~/js/babillard.js" asp-append-version="true"></script>
+}
