@@ -1,4 +1,3 @@
-/* wwwroot/css/login.css */
 :root {
     /* À ajuster selon la maquette Figma */
     --color-primary: #2563eb;
@@ -25,28 +24,59 @@ body {
 .login {
     min-height: 100vh;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.1fr 1fr;
 }
 
-/* ---------- Panneau gauche ---------- */
+/* ---------- Panneau gauche : photo + voile ---------- */
 .login__brand {
-    background: var(--color-brand-bg);
+    position: relative;
     color: #fff;
+    background-color: var(--color-brand-bg);
+    background-image:
+        linear-gradient(180deg, rgba(15, 23, 42, .55) 0%, rgba(15, 23, 42, .75) 55%, rgba(15, 23, 42, .92) 100%),
+        linear-gradient(135deg, rgba(37, 99, 235, .35), rgba(15, 23, 42, 0) 60%),
+        url("../images/login-students.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+}
+.login__brand-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
     padding: 3rem;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 1.25rem;
+    justify-content: space-between;   /* logo en haut, texte en bas */
+    gap: 2rem;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .35);
 }
-.brand { display: flex; align-items: center; gap: .75rem; margin-bottom: 2rem; }
+
+.brand { display: flex; align-items: center; gap: .75rem; }
 .brand__logo {
     width: 44px; height: 44px; border-radius: 10px;
     background: var(--color-primary);
     display: grid; place-items: center; font-weight: 700;
+    text-shadow: none;
 }
 .brand__name { font-size: 1.25rem; font-weight: 600; }
-.login__tagline { font-size: 2rem; line-height: 1.25; max-width: 28ch; }
-.login__subtitle { color: #94a3b8; }
+
+.login__tagline { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.2; max-width: 22ch; }
+.login__subtitle { margin-top: .75rem; color: #e2e8f0; font-size: 1.05rem; }
+
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.chip {
+    padding: .35rem .8rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .28);
+    backdrop-filter: blur(6px);
+    text-shadow: none;
+    transition: background .2s, transform .2s;
+}
+.chip:hover { background: rgba(255, 255, 255, .26); transform: translateY(-2px); }
 
 /* ---------- Panneau droit ---------- */
 .login__panel {
@@ -56,71 +86,163 @@ body {
     align-items: center;
     padding: 2rem;
     gap: 1.5rem;
+    background:
+        radial-gradient(circle at 80% 10%, rgba(37, 99, 235, .10), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(37, 99, 235, .06), transparent 40%),
+        var(--color-bg);
 }
+
+/* ---------- Carte du formulaire ---------- */
 .card {
+    position: relative;
+    overflow: hidden;
     width: 100%;
-    max-width: 420px;
+    max-width: 440px;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    padding: 2rem;
+    border-radius: 16px;
+    padding: 2.25rem 2rem 1.75rem;
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, .06);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, .12), 0 2px 6px rgba(15, 23, 42, .05);
+    animation: rise .5s ease both;
+    transition: box-shadow .25s, transform .25s;
 }
-.card__header h2 { font-size: 1.5rem; }
-.card__header p { color: var(--color-muted); font-size: .9rem; margin-top: .25rem; }
+.card:hover { box-shadow: 0 26px 60px rgba(15, 23, 42, .16), 0 2px 6px rgba(15, 23, 42, .05); }
+/* Bande de couleur en haut de la carte */
+.card::before {
+    content: "";
+    position: absolute; inset: 0 0 auto 0; height: 5px;
+    background: linear-gradient(90deg, var(--color-primary), #60a5fa);
+}
+@keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.card__header h2 { font-size: 1.6rem; }
+.card__header p { color: var(--color-muted); font-size: .92rem; margin-top: .3rem; }
 
 /* ---------- Champs ---------- */
 .field { display: flex; flex-direction: column; gap: .4rem; }
 .field label { font-size: .875rem; font-weight: 500; }
-.field input[type="email"],
-.field input[type="password"],
-.field input[type="text"] {
+
+.input { position: relative; display: flex; align-items: center; }
+.input__icon {
+    position: absolute; left: .9rem;
+    color: var(--color-muted);
+    pointer-events: none;
+    transition: color .15s;
+}
+.input input[type="email"],
+.input input[type="password"],
+.input input[type="text"] {
     width: 100%;
-    padding: .7rem .9rem;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
+    padding: .8rem .9rem .8rem 2.6rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: 10px;
     font: inherit;
-    background: #fff;
-    transition: border-color .15s, box-shadow .15s;
+    background: #f8fafc;
+    transition: border-color .15s, box-shadow .15s, background .15s;
 }
-.field input:focus {
+.input input:hover { border-color: #cbd5e1; }
+.input input:focus {
     outline: none;
+    background: #fff;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, .14);
 }
-.field__password { position: relative; }
-.field__password input { padding-right: 5.5rem; }
-.field__toggle {
-    position: absolute; right: .5rem; top: 50%; transform: translateY(-50%);
+.input:focus-within .input__icon { color: var(--color-primary); }
+
+.input--password input { padding-right: 5.5rem; }
+.input__toggle {
+    position: absolute; right: .6rem;
     background: none; border: 0; cursor: pointer;
-    color: var(--color-primary); font-size: .8rem; font-weight: 500;
+    padding: .3rem .5rem; border-radius: 6px;
+    color: var(--color-primary); font: inherit; font-size: .8rem; font-weight: 600;
+    transition: background .15s;
 }
+.input__toggle:hover { background: rgba(37, 99, 235, .1); }
+
+/* État d'erreur (ajouté par le JS) */
+.field.is-invalid .input input { border-color: var(--color-danger); background: #fff5f5; }
+.field.is-invalid .input__icon { color: var(--color-danger); }
+.field.is-invalid .input input:focus { box-shadow: 0 0 0 4px rgba(220, 38, 38, .14); }
+.field.is-invalid { animation: shake .3s; }
+@keyframes shake {
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+
 .field__error { color: var(--color-danger); font-size: .8rem; }
+.field__hint { color: #b45309; font-size: .8rem; }
 
 /* ---------- Options ---------- */
 .row { display: flex; justify-content: space-between; align-items: center; font-size: .875rem; }
 .check { display: flex; align-items: center; gap: .5rem; cursor: pointer; }
-.link { color: var(--color-primary); text-decoration: none; }
-.link:hover { text-decoration: underline; }
+.check input { accent-color: var(--color-primary); width: 16px; height: 16px; }
+.link { color: var(--color-primary); text-decoration: none; transition: color .15s; }
+.link:hover { color: var(--color-primary-dark); text-decoration: underline; }
+.link--strong { font-weight: 600; }
 
 /* ---------- Bouton ---------- */
 .btn {
-    padding: .8rem 1rem;
-    background: var(--color-primary);
+    position: relative;
+    padding: .9rem 1rem;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
     color: #fff;
     border: 0;
-    border-radius: 8px;
+    border-radius: 10px;
     font: inherit;
     font-weight: 600;
     cursor: pointer;
-    transition: background .15s;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, .3);
+    transition: transform .15s, box-shadow .15s, filter .15s;
 }
-.btn:hover { background: var(--color-primary-dark); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(37, 99, 235, .38); filter: brightness(1.05); }
+.btn:active { transform: translateY(0); box-shadow: 0 4px 10px rgba(37, 99, 235, .3); }
+.btn:focus-visible { outline: 3px solid rgba(37, 99, 235, .4); outline-offset: 2px; }
+
+.btn__spinner {
+    display: none;
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255, 255, 255, .45);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+}
+.btn.is-loading { pointer-events: none; opacity: .85; display: flex; justify-content: center; align-items: center; gap: .6rem; }
+.btn.is-loading .btn__spinner { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Pied de carte : lien de création de compte ---------- */
+.card__footer {
+    margin-top: .25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+    font-size: .9rem;
+    display: flex; flex-direction: column; gap: .35rem;
+}
+.card__footer small { color: var(--color-muted); font-size: .75rem; }
 
 .login__footer { color: var(--color-muted); font-size: .8rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+    .login { grid-template-columns: 1fr; }
+    .login__brand { min-height: 260px; }
+    .login__brand-content { padding: 1.75rem 1.5rem; }
+    .chips { display: none; }
+    .login__tagline { font-size: 1.35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card, .field.is-invalid { animation: none; }
+    .btn, .chip { transition: none; }
+}
+
 
 /* ---------- Pages d'erreur (403, 404...) ---------- */
 .error-page {

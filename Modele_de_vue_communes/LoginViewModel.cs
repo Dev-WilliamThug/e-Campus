@@ -7,7 +7,7 @@ namespace ECampus.Modele_de_vue_communes
         [Required(ErrorMessage = "L'adresse e-mail est obligatoire")]
         [EmailAddress(ErrorMessage = "Adresse e-mail invalide")]
         [Display(Name = "Adresse e-mail")]
-        public string Email { get; set; } = string.Empty;
+        public string Mail { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Le mot de passe est obligatoire")]
         [DataType(DataType.Password)]
