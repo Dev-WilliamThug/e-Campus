@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/etudiant.css" asp-append-version="true" />
 </head>
-<body>
+<body data-url-index="@Url.Action("Index", "Etudiant", new { area = "Etudiant" })">
     <a href="#contenu" class="visually-hidden-focusable skip-link">Aller au contenu</a>
 
     <div class="app">
@@ -116,7 +116,7 @@
                     </select>
 
                     <a asp-area="Etudiant" asp-controller="Etudiant" asp-action="Notifications"
-                       class="btn btn-icon position-relative" aria-label="Notifications">
+                       class="btn btn-icon position-relative" aria-label="Notifications" data-notif-lien>
                         <i class="bi bi-bell fs-5" aria-hidden="true"></i>
                         <span class="badge-dot" data-notif-count hidden>0</span>
                     </a>
@@ -166,6 +166,7 @@
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/etudiant.js" asp-append-version="true"></script>
+    <script src="~/js/notifications.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

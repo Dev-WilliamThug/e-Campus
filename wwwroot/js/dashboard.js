@@ -222,19 +222,23 @@
         cont.appendChild(bloc);
     }
 
-    /* ---------- Notifications récentes ---------- */
+    /* ---------- Notifications récentes (données et état « lu » partagés avec la page Notifications) ---------- */
     function rendreNotifications() {
         var cont = vider(document.getElementById("notifications"));
-        var liste = donnees().notifications;
+        var N = window.ECampusNotifs;
+        var liste = N ? N.liste().slice(0, 3) : [];
         if (!liste.length) return cont.appendChild(etatVide("Aucune notification."));
         liste.forEach(function (n) {
-            var a = el("a", "row-item row-link");
-            a.href = url(n.page);
+            var lue = N.estLue(n);
+            var a = el("a", "row-item row-link" + (lue ? "" : " is-unread"));
+            a.href = N.url(n);
+            a.addEventListener("click", function () { N.marquerLue(n.id); }); // ouvrir = marquer comme lue
             ajouter(a,
-                el("i", "bi bi-bell file-icon"),
+                el("i", "bi " + N.icone(n.module) + " file-icon"),
                 ajouter(el("div", "row-item__body"),
                     el("h4", "row-item__title", n.titre),
-                    el("small", "text-muted", n.module + " · " + formaterDate(n.date) + " à " + n.date.slice(11))));
+                    el("small", "text-muted", n.module + " · " + formaterDate(n.date) + " à " + n.date.slice(11))),
+                lue ? null : el("span", "pill pill-blue", "Non lue"));
             cont.appendChild(a);
         });
     }
@@ -243,6 +247,7 @@
     function tout() {
         rendreIndicateurs(); rendreEdt(); rendreAnnonces(); rendreDocuments(); rendreTravail(); rendreNotifications();
     }
+    document.addEventListener("ecampus:notifs-change", rendreNotifications);
     document.addEventListener("DOMContentLoaded", tout);
     ECampus.surChangement(tout);
 })();
