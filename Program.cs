@@ -70,9 +70,11 @@ if (app.Environment.IsDevelopment())
             motDePasseService.Hasher(motDePasseTest),
             "Test",
             "Responsable",
-            RoleUtilisateur.Responsable)
+            RoleUtilisateur.Responsable,
+            StatutCompte.Valide
+        )
         {
-            IsValidated = true   
+        
         };
 
         context.Utilisateurs.Add(compte);

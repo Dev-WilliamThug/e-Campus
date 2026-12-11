@@ -53,11 +53,13 @@ namespace ECampus.Data.Configurations.Commune
             builder.Property(u => u.LastLogin)
                    .HasColumnName("LAST_LOGIN");
 
-            // Oracle n'a pas de type booléen : EF le stocke en NUMBER(1) (0 = faux, 1 = vrai).
-            builder.Property(u => u.IsValidated)
-                   .HasColumnName("IS_VALIDATED")
+
+            builder.Property(u => u.Statut)
+                   .HasColumnName("STATUT")
+                   .HasConversion<string>()
+                   .HasMaxLength(20)
                    .IsRequired()
-                   .HasDefaultValue(false);
+                   .HasDefaultValue(StatutCompte.EnAttente);
         }
     }
 }

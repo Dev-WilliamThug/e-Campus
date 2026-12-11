@@ -31,12 +31,6 @@ namespace ECampus.Data.Migrations
 
                     OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<bool>("IsValidated")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("NUMBER(1)")
-                        .HasDefaultValue(false)
-                        .HasColumnName("IS_VALIDATED");
-
                     b.Property<DateTime?>("LastLogin")
                         .HasColumnType("TIMESTAMP(7)")
                         .HasColumnName("LAST_LOGIN");
@@ -70,6 +64,14 @@ namespace ECampus.Data.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("NVARCHAR2(20)")
                         .HasColumnName("ROLE");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("NVARCHAR2(20)")
+                        .HasDefaultValue("EnAttente")
+                        .HasColumnName("STATUT");
 
                     b.HasKey("Id")
                         .HasName("PK_UTILISATEUR");
