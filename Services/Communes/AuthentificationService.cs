@@ -33,7 +33,7 @@ namespace ECampus.Services.Communes
                 return (StatutAuthentification.IdentifiantsInvalides, null);
 
             
-            if (!utilisateur.IsValidated)
+            if (utilisateur.Statut != StatutCompte.Valide)
                 return (StatutAuthentification.CompteNonValide, null);
 
             utilisateur.LastLogin = DateTime.UtcNow;

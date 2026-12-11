@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ECampus.Classes.Commune
 {
- 
+    public enum StatutCompte { EnAttente = 0, Valide = 1, Refuse = 2 }
     public class Utilisateur
     {
         public int Id { get; set; }
@@ -18,16 +18,17 @@ namespace ECampus.Classes.Commune
         public RoleUtilisateur Role { get; set; }
         public DateTime? LastLogin { get; set; }
 
-        public bool IsValidated { get; set; } = false;
+        public StatutCompte Statut { get; set; } = StatutCompte.EnAttente;
         protected Utilisateur() { }
 
-        public Utilisateur(string mail, string passwordHash, string nom, string prenom, RoleUtilisateur role)
+        public Utilisateur(string mail, string passwordHash, string nom, string prenom, RoleUtilisateur role, StatutCompte statut = StatutCompte.EnAttente)
         {
             Mail = mail;
             PasswordHash = passwordHash;
             Nom = nom;
             Prenom = prenom;
             Role = role;
+            Statut = statut;
         }
 
         public void ChangePassword(string newPasswordHash)
