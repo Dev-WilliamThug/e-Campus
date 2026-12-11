@@ -4,8 +4,8 @@ window.ECampusData = (function () {
 
     var profil = {
         nom: "Aïcha Mbaye", prenom: "Aïcha", initiales: "AM", matricule: "ETU-2024-0186",
-        email: "aicha.mbaye@etudiant.ecampus.edu", filiere: "Informatique", groupe: "Groupe A",
-        etablissement: "Université e-Campus", statut: "Inscription active"
+        email: "aicha.mbaye@etudiant.ecampus.edu", filiere: "Conception et développement web des applications pour l'économie numérique", groupe: "Groupe A",
+        etablissement: "Institut Universitaire Saint-Jean Ingénieur", statut: "Inscription active"
     };
 
     // Enseignements : le nom change selon l'année pour simuler le parcours
@@ -26,7 +26,7 @@ window.ECampusData = (function () {
             ],
             presence: { seances: 24, absences: 2, retards: 1 },
             annonces: [
-                { id: "a1", categorie: "Scolarité", titre: "Inscriptions pédagogiques : les dates à retenir", auteur: "Service de la scolarité", date: "2026-12-03", public: "Licence 3 Informatique",
+                { id: "a1", categorie: "Scolarité", titre: "Inscriptions pédagogiques : les dates à retenir", auteur: "Service de la scolarité", date: "2026-12-03", public: "Licence 3, Conception et développement web des applications pour l'économie numérique",
                   description: "Les inscriptions pédagogiques du semestre suivant sont ouvertes. Consultez le calendrier et vérifiez vos choix auprès de la scolarité avant la date limite." },
                 { id: "a2", categorie: "Événements", titre: "Atelier : préparer son premier stage", auteur: "Service insertion professionnelle", date: "2026-12-01", public: "Votre filière",
                   description: "Atelier pratique sur le CV, la lettre de motivation et les entretiens. Lieu : Amphithéâtre C, de 14 h à 16 h." }
@@ -57,7 +57,7 @@ window.ECampusData = (function () {
             ],
             presence: { seances: 40, absences: 3, retards: 2 },
             annonces: [
-                { id: "a3", categorie: "Scolarité", titre: "Calendrier des examens du second semestre", auteur: "Service de la scolarité", date: "2026-05-12", public: "Licence 2 Informatique",
+                { id: "a3", categorie: "Scolarité", titre: "Calendrier des examens du second semestre", auteur: "Service de la scolarité", date: "2026-05-12", public: "Licence 2, Conception et développement web des applications pour l'économie numérique",
                   description: "Le calendrier définitif des examens est disponible. Consultez-le attentivement." },
                 { id: "a4", categorie: "Vie du campus", titre: "Journée portes ouvertes", auteur: "Direction des études", date: "2026-04-20", public: "Tous les étudiants",
                   description: "Une journée portes ouvertes est organisée sur le campus." }

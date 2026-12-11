@@ -7,7 +7,7 @@
     if (!D || !U || !racine) return;
 
     var el = U.el, ajouter = U.ajouter, vider = U.vider, icone = U.icone;
-    var ONGLETS = ["enseignements", "emploi-du-temps", "ressources", "cours-en-ligne"];
+    var ONGLETS = ["enseignements", "emploi-du-temps", "ressources"];
     var decalageSemaine = 0;
 
     /* ---------- Données de l'année ---------- */
@@ -210,27 +210,9 @@
         liste.forEach(function (r) { cont.appendChild(ligneRessource(r, false)); });
     }
 
-    /* ---------- E. Cours en ligne ---------- */
-    function rendreCours() {
-        var cont = vider(document.getElementById("listeCours"));
-        enseignements().forEach(function (e) {
-            var col = el("div", "col-12 col-md-6");
-            var a = el("a", "btn btn-outline-primary btn-sm", "Accéder à l'espace"); a.href = "#detail-" + e.index;
-            a.setAttribute("aria-label", "Accéder à l'espace : " + e.nom);
-            var carte = el("article", "card-e course"); carte.style.borderTopColor = e.couleur;
-            ajouter(carte, ajouter(el("div", "course__top"), el("span", "pill bg-slate", e.code), icone("bi-laptop", "text-muted")),
-                el("h3", "course__title", e.nom),
-                ajouter(el("div", "course__teacher"), U.avatar(e.ens.nom, e.couleur), el("span", "", e.ens.nom)),
-                el("p", "course__desc", e.description),
-                ajouter(el("div", "course__hours"), el("span", "", "Progression"), el("strong", "", e.pct + " %")),
-                U.progression(e.pct, e.couleur), ajouter(el("div", "course__foot"), a));
-            col.appendChild(carte); cont.appendChild(col);
-        });
-    }
-
     /* ---------- Initialisation ---------- */
     function toutRendre() {
-        remplirFiltreEns(); rendreEnseignements(); rendreEdt(); rendreRessources(); rendreCours();
+        remplirFiltreEns(); rendreEnseignements(); rendreEdt(); rendreRessources();
         afficher(cibleCourante());
     }
     function init() {
