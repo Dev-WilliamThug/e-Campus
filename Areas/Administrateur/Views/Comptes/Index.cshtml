@@ -1,3 +1,4 @@
+@model List<ECampus.Areas.Administrateur.ViewModels.CompteEnAttenteViewModel>
 @{
     ViewData["Title"] = "Validation des comptes";
 }
@@ -5,3 +6,42 @@
 <span class="page-eyebrow">Administration</span>
 <h1 class="page-title">Validation des comptes</h1>
 <p class="page-subtitle">Approuvez les comptes avant leur première connexion.</p>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert">@message</div>
+}
+
+<div class="card-table">
+    @if (Model.Count == 0)
+    {
+        <p class="empty">Aucun compte en attente.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr><th>Nom</th><th>Mail</th><th>Rôle</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var compte in Model)
+                {
+                    <tr>
+                        <td>@compte.NomComplet</td>
+                        <td>@compte.Mail</td>
+                        <td>@compte.Role</td>
+                        <td class="row-actions">
+                            <form asp-action="Valider" asp-route-id="@compte.Id" method="post">
+                                <button type="submit" class="btn btn-primary">Valider</button>
+                            </form>
+                            <form asp-action="Refuser" asp-route-id="@compte.Id" method="post"
+                                  onsubmit="return confirm('Refuser ce compte ?');">
+                                <button type="submit" class="btn btn-outline">Refuser</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

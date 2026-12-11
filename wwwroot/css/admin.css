@@ -319,6 +319,16 @@ button, select { font-family: inherit; }
 }
 .overlay.show { display: block; }
 
+/* ============ Tableau des comptes ============ */
+.alert { padding: 12px 16px; margin-bottom: 16px; border-radius: 8px; background: var(--primary-soft); color: var(--primary-dark); }
+.card-table { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+.table th { font-size: 12px; text-transform: uppercase; color: var(--text-muted); }
+.table tr:last-child td { border-bottom: 0; }
+.row-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.empty { padding: 24px; margin: 0; text-align: center; color: var(--text-muted); }
+
 /* ============ Responsive ============ */
 @media (max-width: 900px) {
   .sidebar {
