@@ -1,0 +1,49 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Accès refusé";
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - e-Campus</title>
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+</head>
+<body class="error-page">
+
+    <header class="error-page__header">
+        <div class="brand brand--dark">
+            <span class="brand__logo">eC</span>
+            <span class="brand__name">e-Campus</span>
+        </div>
+    </header>
+
+    <main class="error-page__main">
+        <div class="error-code" aria-hidden="true">403</div>
+
+        <div class="error-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+        </div>
+
+        <h1 class="error-title">Accès refusé</h1>
+        <p class="error-text">
+            Vous n'avez pas l'autorisation d'accéder à cette page.
+            Si vous pensez qu'il s'agit d'une erreur, contactez l'administrateur du système.
+        </p>
+
+        <div class="error-actions">
+            <a class="btn btn--link" asp-controller="Login" asp-action="Login">Retour à la connexion</a>
+            <button type="button" class="btn btn--ghost" onclick="history.back()">Page précédente</button>
+        </div>
+    </main>
+
+    <footer class="error-page__footer">
+        Code d'erreur : 403 · © @DateTime.Now.Year e-Campus
+    </footer>
+</body>
+</html>
