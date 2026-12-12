@@ -1,2 +1,137 @@
-@{ ViewData["Title"] = "Tableau de bord"; }
-<p>Le contenu arrive dans la branche suivante.</p>
+@using System.Globalization
+@model TableauDeBordViewModel
+@{
+    ViewData["Title"] = "Tableau de bord";
+    var fr = new CultureInfo("fr-FR");
+}
+
+<div class="fil">
+    <span>Accueil<span class="sep">›</span>Tableau de bord</span>
+    <span class="pastille">@Model.Annee · Année en cours</span>
+</div>
+
+<section class="hero">
+    <div>
+        <span class="hero-etiquette">VOTRE ESPACE ENSEIGNANT · @Model.Annee</span>
+        <h2>Bonjour, @Model.Prenom</h2>
+        <p>Une nouvelle journée pour enseigner et accompagner vos étudiants.</p>
+        <small>@Model.Departement · Matricule @Model.Matricule</small>
+    </div>
+    <div class="hero-icone"><partial name="_Icone" model='"academie"' /></div>
+</section>
+
+<section class="chiffres">
+    <a class="chiffre" asp-area="Enseignant" asp-controller="Academie" asp-action="Index">
+        <span class="tuile"><partial name="_Icone" model='"academie"' /></span>
+        <div><small>Enseignements</small><strong>@Model.NombreEnseignements</strong><small>ce semestre</small></div>
+        <partial name="_Icone" model='"chevron"' />
+    </a>
+    <a class="chiffre" asp-area="Enseignant" asp-controller="TextBook" asp-action="Index">
+        <span class="tuile"><partial name="_Icone" model='"calendrier"' /></span>
+        <div><small>Séances du jour</small><strong>@Model.SeancesDuJour</strong><small>dont @Model.SeancesAOuvrir à ouvrir</small></div>
+        <partial name="_Icone" model='"chevron"' />
+    </a>
+    <a class="chiffre" asp-area="Enseignant" asp-controller="TextBook" asp-action="Index">
+        <span class="tuile"><partial name="_Icone" model='"horloge"' /></span>
+        <div><small>Séances à clôturer</small><strong>@Model.SeancesACloturer</strong><small>à traiter dans e-TextBook</small></div>
+        <partial name="_Icone" model='"chevron"' />
+    </a>
+</section>
+
+<div class="grille-2">
+    <section class="carte">
+        <div class="carte-tete">
+            <h3>Emploi du temps du jour</h3>
+            <a class="btn" asp-area="Enseignant" asp-controller="Academie" asp-action="Index" asp-route-onglet="emploi">Voir tout</a>
+        </div>
+        <p class="note">Journée de référence · @Model.DateReference.ToString("d MMM yyyy", fr)</p>
+        @foreach (var s in Model.Seances)
+        {
+            <div class="seance @(s.EstProchaine ? "prochaine" : "")">
+                <div class="heures"><strong>@s.HeureDebut.ToString("HH:mm")</strong><small>@s.HeureFin.ToString("HH:mm")</small></div>
+                <div class="ligne-corps">
+                    @if (s.EstProchaine) { <span class="chip">Prochaine séance</span> }
+                    <strong>@s.Enseignement</strong>
+                    <small>@s.Classe · @s.Salle</small>
+                </div>
+                @* TODO: lier à TextBook/Ouvrir quand la branche textbook existera *@
+                <a class="btn btn-primaire" href="#">Ouvrir la séance</a>
+            </div>
+        }
+    </section>
+
+    <section class="carte">
+        <div class="carte-tete">
+            <h3>Dernières annonces</h3>
+            <a class="btn" asp-area="Enseignant" asp-controller="Babillard" asp-action="Index">Voir tout</a>
+        </div>
+        @foreach (var a in Model.Annonces)
+        {
+            <div class="ligne">
+                <div class="ligne-corps">
+                    <span class="chip">@a.Categorie</span>
+                    <strong>@a.Titre</strong>
+                    <small>@a.Source · @a.Date.ToString("d MMM yyyy", fr)</small>
+                </div>
+            </div>
+        }
+    </section>
+</div>
+
+<div class="grille-2">
+    <section class="carte">
+        <div class="carte-tete">
+            <h3>Derniers documents publiés</h3>
+            <a class="btn" asp-area="Enseignant" asp-controller="Academie" asp-action="Index" asp-route-onglet="ressources">Voir tout</a>
+        </div>
+        @foreach (var d in Model.Documents)
+        {
+            <div class="ligne">
+                <span class="tuile"><partial name="_Icone" model='"textbook"' /></span>
+                <div class="ligne-corps">
+                    <strong>@d.Titre</strong>
+                    <small>@d.Enseignement · @d.Date.ToString("d MMM yyyy", fr) · @d.TypeFichier</small>
+                </div>
+                <a class="btn btn-icone" href="#" title="Télécharger"><partial name="_Icone" model='"telecharger"' /></a>
+            </div>
+        }
+    </section>
+
+    <section class="carte">
+        <div class="carte-tete">
+            <h3>Séances à clôturer</h3>
+            <a class="btn" asp-area="Enseignant" asp-controller="TextBook" asp-action="Index">Voir tout</a>
+        </div>
+        @foreach (var c in Model.ACloturer)
+        {
+            <div class="ligne">
+                <div class="ligne-corps">
+                    <span class="chip chip-alerte">À clôturer</span>
+                    <strong>@c.Enseignement</strong>
+                    <small>@c.Classe · @c.Date.ToString("d MMM yyyy", fr)</small>
+                    <p class="note">@c.Resume</p>
+                    <a class="btn btn-primaire" href="#">Remplir le cahier de texte</a>
+                </div>
+            </div>
+        }
+    </section>
+</div>
+
+<section class="carte">
+    <div class="carte-tete">
+        <h3>Notifications récentes</h3>
+        <span class="btn">6 non lues</span>
+    </div>
+    @foreach (var n in Model.Notifications)
+    {
+        <div class="ligne">
+            <span class="tuile"><partial name="_Icone" model='"cloche"' /></span>
+            <div class="ligne-corps">
+                <strong>@n.Titre</strong>
+                <small>@n.Source · @n.DateHeure.ToString("dd/MM/yyyy HH:mm", fr)</small>
+            </div>
+            <partial name="_Icone" model='"chevron"' />
+        </div>
+    }
+</section>
+   
