@@ -1,0 +1,5 @@
+<div class="card-e empty-state">
+    <i class="bi bi-tools" aria-hidden="true"></i>
+    <h2>@ViewData["Title"]</h2>
+    <p>Cette page sera réalisée dans une prochaine fonctionnalité.</p>
+</div>
