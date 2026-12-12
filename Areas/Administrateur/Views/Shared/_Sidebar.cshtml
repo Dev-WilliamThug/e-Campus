@@ -1,0 +1,31 @@
+@{
+    var controleur = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+
+    // Renvoie "active" si on est sur cette page, sinon une chaîne vide
+    string Actif(string c, string a) => (controleur == c && action == a) ? "active" : "";
+}
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <i class="bi bi-mortarboard-fill"></i>
+        <span>campus</span>
+    </div>
+    <div class="sidebar-label">Espace Administrateur</div>
+
+    <nav>
+        <a asp-area="Administrateur" asp-controller="TableauBord" asp-action="Index"
+           class="nav-link @Actif("TableauBord", "Index")">
+            <i class="bi bi-grid-1x2"></i><span>Tableau de bord</span>
+        </a>
+
+        <div class="nav-section-title">Comptes</div>
+        <a asp-area="Administrateur" asp-controller="Comptes" asp-action="Index"
+           class="nav-link @Actif("Comptes", "Index")">
+            <i class="bi bi-person-check"></i><span>Validation des comptes</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">Campus · Gestion académique</div>
+</aside>
