@@ -29,7 +29,7 @@ namespace ECampus.Controllers
             return role switch
             {
                 RoleUtilisateur.Responsable => RedirectToAction("Index", "TableauBord", new { area = "Responsable" }),
-                RoleUtilisateur.Enseignant => RedirectToAction("Index", "Cours", new { area = "Enseignant" }),
+                RoleUtilisateur.Enseignant => RedirectToAction("Index", "TableauDeBord", new { area = "Enseignant" }),
                 RoleUtilisateur.Etudiant => RedirectToAction("Index", "Etudiant", new { area = "Etudiant" }),
                 RoleUtilisateur.Administrateur => RedirectToAction("Index", "Home"),   // pas d'Area admin pour l'instant
                 _ => RedirectToAction("Login")

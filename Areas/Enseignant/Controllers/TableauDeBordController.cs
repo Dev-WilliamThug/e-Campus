@@ -1,10 +1,11 @@
 using ECampus.Areas.Enseignant.Models;
 using Microsoft.AspNetCore.Mvc;
-
+using ECampus.Classes.Commune;
+using Microsoft.AspNetCore.Authorization;
 namespace ECampus.Areas.Enseignant.Controllers;
 
 [Area("Enseignant")]
-// TODO: [Authorize(Roles = "Enseignant")] quand l'authentification sera en place
+ [Authorize(Roles = nameof(RoleUtilisateur.Enseignant))]
 public class TableauDeBordController : Controller
 {
     public IActionResult Index()
