@@ -1,0 +1,205 @@
+@{
+    ViewData["Title"] = "Créer un emploi du temps";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/emploi-temps.css" asp-append-version="true" />
+}
+
+<!-- En-tête -->
+<div class="page-head">
+    <div>
+        <div class="page-eyebrow">E-Académie · Emploi du temps</div>
+        <h1 class="page-title">Créer un emploi du temps</h1>
+        <p class="page-subtitle">Organisez les enseignements d'une classe pour le semestre.</p>
+    </div>
+    <span class="badge badge-draft" id="statut">Brouillon</span>
+</div>
+
+<!-- Filtres -->
+<div class="card filters">
+    <div class="field">
+        <label for="f-classe">Classe</label>
+        <select id="f-classe">
+            <option value="L1-FR">Licence 1 · Francophone</option>
+            <option value="L1-EN">Licence 1 · Anglophone</option>
+            <option value="L2-FR" selected>Licence 2 · Francophone</option>
+            <option value="L2-EN">Licence 2 · Anglophone</option>
+            <option value="L3-FR">Licence 3 · Francophone</option>
+            <option value="L3-EN">Licence 3 · Anglophone</option>
+        </select>
+    </div>
+    <div class="field">
+        <label for="f-semestre">Semestre</label>
+        <select id="f-semestre">
+            <option value="S1" selected>Semestre 1</option>
+            <option value="S2">Semestre 2</option>
+        </select>
+    </div>
+    <div class="field">
+        <label for="f-periode">Période</label>
+        <select id="f-periode">
+            <option value="2024-10-14" selected>14 – 18 oct. 2024</option>
+            <option value="2024-10-21">21 – 25 oct. 2024</option>
+            <option value="2024-10-28">28 oct. – 1 nov. 2024</option>
+        </select>
+    </div>
+</div>
+
+<!-- Titre de la semaine + bouton -->
+<div class="week-head">
+    <div>
+        <h2 class="week-title" id="semaine-titre">Semaine du 14 au 18 octobre 2024</h2>
+        <p class="week-sub" id="semaine-resume">5 cours programmés · 10 h de cours cette semaine</p>
+    </div>
+    <button type="button" class="btn btn-primary" id="btn-ajouter">
+        <i class="bi bi-plus-lg"></i>&nbsp;Ajouter un cours
+    </button>
+</div>
+
+<!-- Calendrier hebdomadaire -->
+<div class="card calendar-card">
+    <div class="calendar-scroll">
+        <div class="calendar">
+            <div class="cal-head">
+                <div class="cal-corner"></div>
+                <div class="cal-day-title">Lun. 14</div>
+                <div class="cal-day-title">Mar. 15</div>
+                <div class="cal-day-title">Mer. 16</div>
+                <div class="cal-day-title">Jeu. 17</div>
+                <div class="cal-day-title">Ven. 18</div>
+            </div>
+
+            <div class="cal-body">
+                <div class="cal-times">
+                    <span style="--h:0">08:00</span>
+                    <span style="--h:2">10:00</span>
+                    <span style="--h:4">12:00</span>
+                    <span style="--h:6">14:00</span>
+                    <span style="--h:8">16:00</span>
+                </div>
+
+                <div class="cal-col"></div>
+                <div class="cal-col"></div>
+                <div class="cal-col"></div>
+                <div class="cal-col"></div>
+                <div class="cal-col"></div>
+
+                <div class="cal-empty" id="cal-empty" hidden>
+                    <i class="bi bi-calendar-plus"></i>
+                    <p>Aucun cours programmé cette semaine</p>
+                    <p class="muted">Cliquez sur un créneau ou sur « Ajouter un cours » pour commencer.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Barre de publication -->
+<div class="publish-bar" id="publish-bar">
+    <div class="publish-note">
+        <i class="bi bi-check-circle-fill" id="publish-icone"></i>
+        <div>
+            <strong id="publish-titre">Votre planning est prêt à être publié</strong>
+            <span id="publish-detail">Aucun chevauchement de professeur, de classe ou de salle sur les créneaux programmés.</span>
+        </div>
+    </div>
+    <div class="publish-actions">
+        <button type="button" class="btn btn-outline" id="btn-brouillon">Enregistrer le brouillon</button>
+        <button type="button" class="btn btn-primary" id="btn-publier">Publier l'emploi du temps</button>
+    </div>
+</div>
+
+<!-- Fenêtre : ajouter / modifier un cours -->
+<div class="modal" id="modal-cours" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-cours-titre">
+        <div class="modal-header">
+            <h3 id="modal-cours-titre">Ajouter un cours</h3>
+            <button type="button" class="icon-button" data-close aria-label="Fermer"><i class="bi bi-x-lg"></i></button>
+        </div>
+
+        <form id="form-cours" novalidate>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="c-matiere">Matière</label>
+                        <select id="c-matiere">
+                            <option value="">Choisir une matière</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label for="c-enseignant">Enseignant responsable</label>
+                        <input id="c-enseignant" type="text" readonly placeholder="Rempli automatiquement" />
+                    </div>
+                    <div class="field">
+                        <label for="c-jour">Jour</label>
+                        <select id="c-jour"></select>
+                    </div>
+                    <div class="field">
+                        <label for="c-salle">Salle</label>
+                        <select id="c-salle">
+                            <option value="">Choisir une salle</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="c-debut">Début</label>
+                        <select id="c-debut"></select>
+                    </div>
+                    <div class="field">
+                        <label for="c-fin">Fin</label>
+                        <select id="c-fin"></select>
+                    </div>
+                </div>
+
+                <p class="hint" id="c-duree"></p>
+
+                <div class="info-box warning" id="c-erreur" role="alert" hidden>
+                    <strong>Vérifiez ce créneau</strong>
+                    <p id="c-erreur-texte"></p>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger-outline" id="c-supprimer" hidden>Supprimer</button>
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-outline" data-close>Annuler</button>
+                <button type="submit" class="btn btn-primary" id="c-submit">Ajouter le cours</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Fenêtre : confirmer la publication -->
+<div class="modal" id="modal-publier" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-publier-titre">
+        <div class="modal-header">
+            <h3 id="modal-publier-titre">Publier l'emploi du temps ?</h3>
+            <button type="button" class="icon-button" data-close aria-label="Fermer"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="modal-body">
+            <p class="modal-text">
+                Une fois publié, l'emploi du temps sera visible par les enseignants et les étudiants de la classe.
+            </p>
+            <dl class="summary-list">
+                <div><dt>Classe</dt><dd id="p-classe"></dd></div>
+                <div><dt>Semaine</dt><dd id="p-semaine"></dd></div>
+                <div><dt>Cours programmés</dt><dd id="p-cours"></dd></div>
+                <div><dt>Volume horaire</dt><dd id="p-volume"></dd></div>
+            </dl>
+        </div>
+        <div class="modal-footer">
+            <span class="spacer"></span>
+            <button type="button" class="btn btn-outline" data-close>Annuler</button>
+            <button type="button" class="btn btn-primary" id="p-confirmer">Publier</button>
+        </div>
+    </div>
+</div>
+
+<!-- Message de confirmation -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+@section Scripts {
+    <script src="~/js/emploi-temps-creer.js" asp-append-version="true"></script>
+}

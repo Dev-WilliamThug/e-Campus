@@ -1,0 +1,18 @@
+@model int
+@{
+    var etapes = new[] { "Classe", "Créneau et matière", "Récapitulatif" };
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/cours.css" asp-append-version="true" />
+}
+<ol class="stepper">
+    @for (var i = 0; i < etapes.Length; i++)
+    {
+        var numero = i + 1;
+        var etat = numero < Model ? "done" : (numero == Model ? "active" : "");
+        <li class="step @etat">
+            <span class="step-num">@(numero < Model ? "✓" : numero.ToString())</span>
+            <span class="step-label">@etapes[i]</span>
+        </li>
+    }
+</ol>

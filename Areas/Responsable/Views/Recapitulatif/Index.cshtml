@@ -1,0 +1,155 @@
+@{
+    ViewData["Title"] = "Récapitulatif des cours";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/recapitulatif.css" asp-append-version="true" />
+}
+
+<!-- En-tête de la page -->
+<div class="page-head no-print">
+    <div>
+        <div class="page-eyebrow">E-TextBook · Récapitulatif</div>
+        <h1 class="page-title">Récapitulatif horaire</h1>
+        <p class="page-subtitle">
+            Éditez le récapitulatif des heures, des notions vues et des travaux donnés,
+            par enseignement, enseignant, classe ou période.
+        </p>
+    </div>
+    <div class="head-actions">
+        <button type="button" class="btn btn-outline" id="btn-csv">
+            <i class="bi bi-filetype-csv"></i>&nbsp;Exporter CSV
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-imprimer">
+            <i class="bi bi-printer"></i>&nbsp;Imprimer / PDF
+        </button>
+    </div>
+</div>
+
+<!-- Visible uniquement à l'impression -->
+<div class="print-only print-header">
+    <h2>e-Campus · Récapitulatif horaire</h2>
+    <p id="print-criteres"></p>
+    <p id="print-date"></p>
+</div>
+
+<!-- Filtres -->
+<div class="card recap-filters no-print">
+    <div class="filters">
+        <div class="field">
+            <label for="f-classe">Classe</label>
+            <select id="f-classe">
+                <option value="">Toutes les classes</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="f-enseignant">Enseignant</label>
+            <select id="f-enseignant">
+                <option value="">Tous les enseignants</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="f-ens">Enseignement</label>
+            <select id="f-ens">
+                <option value="">Tous les enseignements</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="f-periode">Période</label>
+            <select id="f-periode">
+                <option value="semestre">Semestre 1 · 2024-2025</option>
+                <option value="septembre">Septembre 2024</option>
+                <option value="octobre" selected>Octobre 2024</option>
+                <option value="semaine">Semaine du 14 au 18 oct. 2024</option>
+                <option value="perso">Période personnalisée…</option>
+            </select>
+        </div>
+
+        <div class="field" id="box-du" hidden>
+            <label for="f-du">Du</label>
+            <input type="date" id="f-du" />
+        </div>
+        <div class="field" id="box-au" hidden>
+            <label for="f-au">Au</label>
+            <input type="date" id="f-au" />
+        </div>
+    </div>
+
+    <div class="info-box warning" id="periode-erreur" hidden>
+        La date de début doit être antérieure ou égale à la date de fin.
+    </div>
+
+    <div class="filters-foot">
+        <button type="button" class="link-button" id="btn-reset">
+            <i class="bi bi-arrow-counterclockwise"></i>&nbsp;Réinitialiser les filtres
+        </button>
+    </div>
+</div>
+
+<!-- Aucun résultat -->
+<div class="card empty-card" id="etat-vide" hidden>
+    <i class="bi bi-search"></i>
+    <p><strong>Aucun enseignement ne correspond à ces filtres.</strong></p>
+    <p class="muted">Modifiez la classe, l'enseignant ou l'enseignement pour afficher un récapitulatif.</p>
+</div>
+
+<!-- Récapitulatif -->
+<div id="rapport">
+
+    <div class="rapport-titre">
+        <h2 id="rapport-titre">Récapitulatif</h2>
+        <p id="rapport-periode"></p>
+    </div>
+
+    <!-- Récapitulatif horaire -->
+    <div class="card">
+        <div class="card-head">
+            <h3>Récapitulatif horaire</h3>
+            <span class="hint-inline">Seules les séances validées sont décomptées des crédits.</span>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Horaire</th>
+                        <th>Enseignement</th>
+                        <th>Classe</th>
+                        <th>Enseignant</th>
+                        <th class="num">Durée</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody id="tb-seances"></tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="5">Total des heures validées</td>
+                        <td class="num" id="tot-heures">0 h</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+    <!-- Notions vues et travaux donnés -->
+    <div class="recap-cols">
+        <div class="card">
+            <div class="card-head">
+                <h3>Notions vues en classe</h3>
+            </div>
+            <div id="liste-notions"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <h3>Travaux donnés</h3>
+            </div>
+            <div id="liste-travaux"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/recapitulatif.js" asp-append-version="true"></script>
+}
