@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
-
+using ECampus.Classes.Commune;
+using Microsoft.AspNetCore.Authorization;
 namespace ECampus.Areas.Etudiant.Controllers
 {
     [Area("Etudiant")]
+     [Authorize(Roles = nameof(RoleUtilisateur.Etudiant))]
     [Route("Etudiant/[action]")]
     public class EtudiantController : Controller
     {
