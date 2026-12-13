@@ -1,4 +1,5 @@
 using ECampus.Classes.Commune;
+using ECampus.Classes.Academie;
 using Microsoft.EntityFrameworkCore;
 
 namespace ECampus.Data
@@ -14,8 +15,11 @@ namespace ECampus.Data
 
 
         public DbSet<Utilisateur> Utilisateurs => Set<Utilisateur>();
-
-        // Les autres modules ajouteront ici leurs DbSet (Classes/Academie, TextBook, Presence, Babillard...)
+        public DbSet<Salle> Salles => Set<Salle>();
+        public DbSet<Matiere> Matieres => Set<Matiere>();
+        public DbSet<Enseignant> Enseignants => Set<Enseignant>();
+        public DbSet<Creneau> Creneaux => Set<Creneau>();
+        
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

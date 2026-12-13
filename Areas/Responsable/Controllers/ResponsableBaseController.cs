@@ -1,11 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
-using ECampus.Classes.Commune;
-using Microsoft.AspNetCore.Authorization;
 
 namespace ECampus.Areas.Responsable.Controllers
 {
     [Area("Responsable")]
-    [Authorize(Roles = nameof(RoleUtilisateur.Responsable))]
+    // [Authorize(Roles = "Responsable")]  // à activer quand la connexion sera gérée
     public abstract class ResponsableBaseController : Controller
     {
     }
