@@ -22,6 +22,120 @@ namespace ECampus.Data.Migrations
 
             OracleModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("ECampus.Classes.Academie.Matiere", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("ID");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("NVARCHAR2(20)")
+                        .HasColumnName("CODE");
+
+                    b.Property<int>("CreditsAlloues")
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("CREDITS_ALLOUES");
+
+                    b.Property<int>("EnseignantId")
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("ENSEIGNANT_ID");
+
+                    b.Property<string>("Intitule")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("NVARCHAR2(150)")
+                        .HasColumnName("INTITULE");
+
+                    b.Property<int>("SalleId")
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("SALLE_ID");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EnseignantId");
+
+                    b.HasIndex("SalleId", "Code")
+                        .IsUnique();
+
+                    b.ToTable("MATIERE", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_MATIERE_CREDITS", "CREDITS_ALLOUES > 0");
+                        });
+                });
+
+            modelBuilder.Entity("ECampus.Classes.Commune.Enseignant", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("ID");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Telephone")
+                        .HasMaxLength(20)
+                        .HasColumnType("NVARCHAR2(20)")
+                        .HasColumnName("TELEPHONE");
+
+                    b.Property<int>("UtilisateurId")
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("UTILISATEUR_ID");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UtilisateurId")
+                        .IsUnique();
+
+                    b.ToTable("ENSEIGNANT", (string)null);
+                });
+
+            modelBuilder.Entity("ECampus.Classes.Commune.Salle", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("ID");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Capacite")
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("CAPACITE");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("NVARCHAR2(20)")
+                        .HasColumnName("CODE");
+
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("NVARCHAR2(100)")
+                        .HasColumnName("LIBELLE");
+
+                    b.Property<string>("Section")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("NVARCHAR2(20)")
+                        .HasColumnName("SECTION");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("SALLE", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_SALLE_CAPACITE", "CAPACITE > 0");
+                        });
+                });
+
             modelBuilder.Entity("ECampus.Classes.Commune.Utilisateur", b =>
                 {
                     b.Property<int>("Id")
@@ -81,6 +195,46 @@ namespace ECampus.Data.Migrations
                         .HasDatabaseName("UTILISATEUR_MAIL");
 
                     b.ToTable("UTILISATEURS");
+                });
+
+            modelBuilder.Entity("ECampus.Classes.Academie.Matiere", b =>
+                {
+                    b.HasOne("ECampus.Classes.Commune.Enseignant", "Enseignant")
+                        .WithMany("Matieres")
+                        .HasForeignKey("EnseignantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ECampus.Classes.Commune.Salle", "Salle")
+                        .WithMany("Matieres")
+                        .HasForeignKey("SalleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Enseignant");
+
+                    b.Navigation("Salle");
+                });
+
+            modelBuilder.Entity("ECampus.Classes.Commune.Enseignant", b =>
+                {
+                    b.HasOne("ECampus.Classes.Commune.Utilisateur", "Utilisateur")
+                        .WithOne()
+                        .HasForeignKey("ECampus.Classes.Commune.Enseignant", "UtilisateurId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Utilisateur");
+                });
+
+            modelBuilder.Entity("ECampus.Classes.Commune.Enseignant", b =>
+                {
+                    b.Navigation("Matieres");
+                });
+
+            modelBuilder.Entity("ECampus.Classes.Commune.Salle", b =>
+                {
+                    b.Navigation("Matieres");
                 });
 #pragma warning restore 612, 618
         }
