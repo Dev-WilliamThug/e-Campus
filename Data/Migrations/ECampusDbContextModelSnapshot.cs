@@ -22,6 +22,46 @@ namespace ECampus.Data.Migrations
 
             OracleModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("ECampus.Classes.Academie.Creneau", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("ID");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("HeureDebut")
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR2(48)")
+                        .HasColumnName("HEURE_DEBUT");
+
+                    b.Property<string>("HeureFin")
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR2(48)")
+                        .HasColumnName("HEURE_FIN");
+
+                    b.Property<int>("Jour")
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("JOUR");
+
+                    b.Property<int>("MatiereId")
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("MATIERE_ID");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MatiereId", "Jour", "HeureDebut")
+                        .IsUnique();
+
+                    b.ToTable("CRENEAU", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CRENEAU_HEURES", "HEURE_FIN > HEURE_DEBUT");
+
+                            t.HasCheckConstraint("CK_CRENEAU_JOUR", "JOUR BETWEEN 1 AND 7");
+                        });
+                });
+
             modelBuilder.Entity("ECampus.Classes.Academie.Matiere", b =>
                 {
                     b.Property<int>("Id")
@@ -195,6 +235,17 @@ namespace ECampus.Data.Migrations
                         .HasDatabaseName("UTILISATEUR_MAIL");
 
                     b.ToTable("UTILISATEURS");
+                });
+
+            modelBuilder.Entity("ECampus.Classes.Academie.Creneau", b =>
+                {
+                    b.HasOne("ECampus.Classes.Academie.Matiere", "Matiere")
+                        .WithMany()
+                        .HasForeignKey("MatiereId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Matiere");
                 });
 
             modelBuilder.Entity("ECampus.Classes.Academie.Matiere", b =>

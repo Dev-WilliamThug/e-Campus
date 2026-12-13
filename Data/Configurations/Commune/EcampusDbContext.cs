@@ -18,7 +18,8 @@ namespace ECampus.Data
         public DbSet<Salle> Salles => Set<Salle>();
         public DbSet<Matiere> Matieres => Set<Matiere>();
         public DbSet<Enseignant> Enseignants => Set<Enseignant>();
-        // Les autres modules ajouteront ici leurs DbSet (Classes/Academie, TextBook, Presence, Babillard...)
+        public DbSet<Creneau> Creneaux => Set<Creneau>();
+        
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
