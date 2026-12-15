@@ -1,3 +1,14 @@
+@using System.Security.Claims
+@{
+    var nomComplet = User.Identity?.Name ?? "Utilisateur";
+    var role       = User.FindFirst(ClaimTypes.Role)?.Value ?? "";
+
+    var parties   = nomComplet.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries);
+    var initiales = parties.Length >= 2
+        ? $"{char.ToUpper(parties[0][0])}{char.ToUpper(parties[1][0])}"
+        : nomComplet.Length > 0 ? char.ToUpper(nomComplet[0]).ToString() : "?";
+}
+
 <header class="topbar">
     <div class="topbar-left">
         <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
@@ -20,10 +31,10 @@
         </button>
 
         <div class="user">
-            <div class="avatar">AD</div>
+            <div class="avatar">@initiales</div>
             <div>
-                <div class="user-name">Amina Diallo</div>
-                <div class="user-role">Administrateur</div>
+                <div class="user-name">@nomComplet</div>
+                <div class="user-role">Administrateur/div>
             </div>
         </div>
     </div>

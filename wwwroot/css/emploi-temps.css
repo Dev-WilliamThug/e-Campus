@@ -143,6 +143,127 @@
 .field.full { grid-column: 1 / -1; }
 .hint { margin: 12px 0 0; min-height: 18px; font-size: 12px; color: var(--text-muted); }
 
+/* ============ Grille et champs de formulaire (modale) ============ */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Inputs et selects à l'intérieur de la modale */
+.modal .field select,
+.modal .field input[type="text"] {
+  height: 42px;
+  padding: 0 36px 0 12px;
+  width: 100%;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  appearance: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.modal .field input[type="text"] { padding: 0 12px; }
+
+/* Flèche pour les selects — même chevron que les filtres */
+.modal .field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2364748b' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+}
+
+.modal .field select:hover,
+.modal .field input[type="text"]:not([readonly]):hover {
+  border-color: #94a3b8;
+  background: var(--surface);
+}
+
+.modal .field select:focus,
+.modal .field input[type="text"]:not([readonly]):focus {
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Champ enseignant en lecture seule : visiblement non-éditable */
+#c-enseignant[readonly] {
+  background: var(--bg);
+  color: var(--text-muted);
+  border-style: dashed;
+  cursor: default;
+}
+
+/* ============ Boîte d'information / avertissement ============ */
+.info-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--primary-soft);
+  color: var(--text);
+}
+.info-box p { margin: 4px 0 0; }
+.info-box.warning {
+  background: #fff4e0;
+  border: 1px solid #f5c66a;
+  color: #7c5100;
+}
+
+/* ============ Récapitulatif dans la modale de publication ============ */
+.summary-list {
+  margin: 0;
+  background: var(--bg);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.summary-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.summary-list > div:last-child { border-bottom: 0; }
+.summary-list dt { font-size: 13px; color: var(--text-muted); }
+.summary-list dd { margin: 0; font-size: 13px; font-weight: 600; text-align: right; }
+
+/* ============ Accent visuel sur la modale créneau ============ */
+#modal-cours .modal-box { border-top: 3px solid var(--primary); }
+
+#modal-cours .modal-header {
+  background: linear-gradient(135deg, var(--primary-soft) 0%, var(--surface) 100%);
+}
+
+#modal-cours .modal-header h3 {
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ============ Toast d'erreur ============ */
+.toast-erreur { background: #b42318; }
+
 /* ============ Fenêtres modales ============ */
 .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; }
 .modal-backdrop { position: absolute; inset: 0; background: rgba(15, 20, 40, .5); }
