@@ -26,6 +26,7 @@ builder.Services.AddDbContext<ECampusDbContext>(options =>
 
 builder.Services.AddScoped<IMotDePasseService, MotDePasseService>();
 builder.Services.AddScoped<IAuthentificationService, AuthentificationService>();
+builder.Services.AddScoped<IInscriptionService, InscriptionService>();
 builder.Services.AddScoped<ECampus.Services.Communes.CompteService>();
 builder.Services.AddScoped<ICreneauService, CreneauService>();
 

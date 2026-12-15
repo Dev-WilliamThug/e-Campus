@@ -1,0 +1,160 @@
+@model ECampus.Modele_de_vue_communes.InscriptionEnseignantViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Inscription enseignant";
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - e-Campus</title>
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+</head>
+<body>
+    <main class="login">
+
+        <!-- Panneau gauche -->
+        <section class="login__brand">
+            <div class="login__brand-content">
+                <div class="brand">
+                    <span class="brand__logo">eC</span>
+                    <span class="brand__name">e-Campus</span>
+                </div>
+                <div>
+                    <h1 class="login__tagline">Bienvenue, futur enseignant.</h1>
+                    <p class="login__subtitle">Remplissez le formulaire pour demander votre accès.</p>
+                    <ul class="chips">
+                        <li class="chip">e-Académie</li>
+                        <li class="chip">e-TextBook</li>
+                        <li class="chip">e-Présence</li>
+                        <li class="chip">e-Babillard</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panneau droit -->
+        <section class="login__panel">
+            <form class="card" asp-controller="Inscription" asp-action="Enseignant" method="post" novalidate
+                  style="max-width:500px;">
+
+                <header class="card__header">
+                    <a class="back-link" asp-controller="Inscription" asp-action="ChoixType">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 12H5M12 5l-7 7 7 7"></path>
+                        </svg>
+                        Retour
+                    </a>
+                    <h2 style="margin-top:.6rem;">Compte enseignant</h2>
+                    <p>Vos informations personnelles.</p>
+                </header>
+
+                <div asp-validation-summary="ModelOnly" class="field__error"></div>
+
+                <!-- Prénom / Nom -->
+                <div class="fields-row">
+                    <div class="field">
+                        <label asp-for="Prenom"></label>
+                        <div class="input">
+                            <svg class="input__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+                            </svg>
+                            <input asp-for="Prenom" type="text" placeholder="Jean" autocomplete="given-name" />
+                        </div>
+                        <span asp-validation-for="Prenom" class="field__error"></span>
+                    </div>
+
+                    <div class="field">
+                        <label asp-for="Nom"></label>
+                        <div class="input">
+                            <svg class="input__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+                            </svg>
+                            <input asp-for="Nom" type="text" placeholder="Martin" autocomplete="family-name" />
+                        </div>
+                        <span asp-validation-for="Nom" class="field__error"></span>
+                    </div>
+                </div>
+
+                <!-- Mail -->
+                <div class="field">
+                    <label asp-for="Mail"></label>
+                    <div class="input">
+                        <svg class="input__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                            <path d="m3 7 9 6 9-6"></path>
+                        </svg>
+                        <input asp-for="Mail" type="email" placeholder="jean.martin@saintjeaningenieur.org" autocomplete="email" />
+                    </div>
+                    <span asp-validation-for="Mail" class="field__error"></span>
+                </div>
+
+                <!-- Téléphone -->
+                <div class="field">
+                    <label asp-for="Telephone"></label>
+                    <div class="input">
+                        <svg class="input__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.8 19.8 0 0 1 1.63 3.47 2 2 0 0 1 3.59 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <input asp-for="Telephone" type="tel" placeholder="+509 00 00 0000" autocomplete="tel" />
+                    </div>
+                    <span asp-validation-for="Telephone" class="field__error"></span>
+                </div>
+
+                <!-- Mot de passe -->
+                <div class="field">
+                    <label asp-for="MotDePasse"></label>
+                    <div class="input input--password">
+                        <svg class="input__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                        </svg>
+                        <input asp-for="MotDePasse" placeholder="••••••••" autocomplete="new-password" />
+                        <button type="button" class="input__toggle" data-target="MotDePasse"
+                                aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button>
+                    </div>
+                    <span asp-validation-for="MotDePasse" class="field__error"></span>
+                </div>
+
+                <!-- Confirmation -->
+                <div class="field">
+                    <label asp-for="ConfirmMotDePasse"></label>
+                    <div class="input input--password">
+                        <svg class="input__icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                        </svg>
+                        <input asp-for="ConfirmMotDePasse" placeholder="••••••••" autocomplete="new-password" />
+                        <button type="button" class="input__toggle" data-target="ConfirmMotDePasse"
+                                aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button>
+                    </div>
+                    <span asp-validation-for="ConfirmMotDePasse" class="field__error"></span>
+                </div>
+
+                <button type="submit" class="btn">
+                    <span class="btn__label">Envoyer ma demande</span>
+                    <span class="btn__spinner" aria-hidden="true"></span>
+                </button>
+
+                <footer class="card__footer">
+                    <p>Déjà inscrit ? <a class="link link--strong" asp-controller="Login" asp-action="Login">Se connecter</a></p>
+                </footer>
+            </form>
+
+            <p class="login__footer">© @DateTime.Now.Year e-Campus</p>
+        </section>
+    </main>
+
+    <script src="~/js/inscription.js" asp-append-version="true"></script>
+</body>
+</html>

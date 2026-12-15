@@ -1,0 +1,62 @@
+@model ECampus.Areas.Administrateur.ViewModels.CreerAdminViewModel
+@{
+    ViewData["Title"] = "Créer un compte administrateur";
+}
+
+
+<span class="page-eyebrow">Administration</span>
+<h1 class="page-title">Créer un compte administrateur</h1>
+<p class="page-subtitle">Le compte est activé immédiatement, sans validation.</p>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert">@message</div>
+}
+
+<div class="form-card">
+    <form asp-action="CreerAdmin" method="post" novalidate>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label asp-for="Prenom"></label>
+                <input asp-for="Prenom" type="text" placeholder="Marie" autocomplete="given-name" />
+                <span asp-validation-for="Prenom" class="field__error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Nom"></label>
+                <input asp-for="Nom" type="text" placeholder="Dupont" autocomplete="family-name" />
+                <span asp-validation-for="Nom" class="field__error"></span>
+            </div>
+
+            <div class="field field-full">
+                <label asp-for="Mail"></label>
+                <input asp-for="Mail" type="email" placeholder="marie.dupont@saintjeaningenieur.org" autocomplete="email" />
+                <span asp-validation-for="Mail" class="field__error"></span>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <div class="field">
+                <label asp-for="MotDePasse"></label>
+                <input asp-for="MotDePasse" placeholder="••••••••" autocomplete="new-password" />
+                <span asp-validation-for="MotDePasse" class="field__error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="ConfirmMotDePasse"></label>
+                <input asp-for="ConfirmMotDePasse" placeholder="••••••••" autocomplete="new-password" />
+                <span asp-validation-for="ConfirmMotDePasse" class="field__error"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Créer le compte</button>
+                <span style="font-size:12px; color:var(--text-muted);">
+                    Le compte sera immédiatement actif.
+                </span>
+            </div>
+
+        </div>
+    </form>
+</div>

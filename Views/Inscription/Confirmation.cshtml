@@ -1,0 +1,117 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Demande envoyée";
+}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - e-Campus</title>
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+    <style>
+        .confirm-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, .10);
+            display: grid;
+            place-items: center;
+            color: var(--color-primary);
+            margin: 0 auto .5rem;
+        }
+
+        .confirm-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .confirm-text {
+            color: var(--color-muted);
+            font-size: .9rem;
+            text-align: center;
+            line-height: 1.65;
+            max-width: 36ch;
+            margin: 0 auto;
+        }
+
+        .steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: .6rem;
+            font-size: .88rem;
+            color: var(--color-muted);
+        }
+
+        .steps li {
+            display: flex;
+            align-items: flex-start;
+            gap: .6rem;
+        }
+
+        .steps li::before {
+            content: "";
+            flex-shrink: 0;
+            margin-top: .25rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-primary);
+        }
+    </style>
+</head>
+<body>
+    <main class="login">
+
+        <!-- Panneau gauche -->
+        <section class="login__brand">
+            <div class="login__brand-content">
+                <div class="brand">
+                    <span class="brand__logo">eC</span>
+                    <span class="brand__name">e-Campus</span>
+                </div>
+                <div>
+                    <h1 class="login__tagline">Votre demande est entre de bonnes mains.</h1>
+                    <p class="login__subtitle">L'équipe e-Campus traite les demandes dans les plus brefs délais.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panneau droit -->
+        <section class="login__panel">
+            <div class="card" style="max-width:440px; align-items:center;">
+
+                <div class="confirm-icon">
+                    <svg viewBox="0 0 24 24" width="34" height="34" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <path d="M22 4 12 14.01l-3-3"></path>
+                    </svg>
+                </div>
+
+                <h2 class="confirm-title">Demande envoyée !</h2>
+
+                <p class="confirm-text">
+                    Votre demande de création de compte a bien été reçue.
+                    Veuillez patienter pendant que l'administrateur examine et valide votre dossier.
+                </p>
+
+                <ul class="steps">
+                    <li>Vous recevrez un e-mail dès que votre compte sera activé.</li>
+                    <li>Une fois validé, connectez-vous avec le mail et le mot de passe choisis.</li>
+                    <li>En cas de refus, vous serez notifié par e-mail.</li>
+                </ul>
+
+                <a class="btn btn--link" asp-controller="Login" asp-action="Login"
+                   style="width:100%; text-align:center;">
+                    Retour à la connexion
+                </a>
+            </div>
+
+            <p class="login__footer">© @DateTime.Now.Year e-Campus</p>
+        </section>
+    </main>
+</body>
+</html>
