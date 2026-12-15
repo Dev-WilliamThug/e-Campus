@@ -44,6 +44,8 @@
                     <p>Connectez-vous pour accéder à votre espace.</p>
                 </header>
 
+                <div asp-validation-summary="ModelOnly" class="form-alert" role="alert"></div>
+
                 <div class="field">
                     <label asp-for="Mail"></label>
                     <div class="input">
@@ -87,7 +89,7 @@
                 </button>
 
                 <footer class="card__footer">
-                    <p>Pas encore de compte ? <a class="link link--strong" asp-controller="Login" asp-action="Register">Créer un compte</a></p>
+                    <p>Pas encore de compte ? <a class="link link--strong" asp-controller="Inscription" asp-action="ChoixType">Créer un compte</a></p>
                     <small>Un nouveau compte est activé après validation par l'administrateur.</small>
                 </footer>
             </form>

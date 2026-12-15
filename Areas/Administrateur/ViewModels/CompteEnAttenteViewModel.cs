@@ -6,4 +6,5 @@ public class CompteEnAttenteViewModel
     public string NomComplet { get; set; } = "";
     public string Mail { get; set; } = "";
     public string Role { get; set; } = "";
+    public string? SalleLibelle { get; set; }
 }

@@ -134,6 +134,38 @@ namespace ECampus.Data.Migrations
                     b.ToTable("ENSEIGNANT", (string)null);
                 });
 
+            modelBuilder.Entity("ECampus.Classes.Commune.Etudiant", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("ID");
+
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("SalleId")
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("SALLE_ID");
+
+                    b.Property<string>("Telephone")
+                        .HasMaxLength(20)
+                        .HasColumnType("NVARCHAR2(20)")
+                        .HasColumnName("TELEPHONE");
+
+                    b.Property<int>("UtilisateurId")
+                        .HasColumnType("NUMBER(10)")
+                        .HasColumnName("UTILISATEUR_ID");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SalleId");
+
+                    b.HasIndex("UtilisateurId")
+                        .IsUnique();
+
+                    b.ToTable("ETUDIANT", (string)null);
+                });
+
             modelBuilder.Entity("ECampus.Classes.Commune.Salle", b =>
                 {
                     b.Property<int>("Id")
@@ -274,6 +306,24 @@ namespace ECampus.Data.Migrations
                         .HasForeignKey("ECampus.Classes.Commune.Enseignant", "UtilisateurId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Utilisateur");
+                });
+
+            modelBuilder.Entity("ECampus.Classes.Commune.Etudiant", b =>
+                {
+                    b.HasOne("ECampus.Classes.Commune.Salle", "Salle")
+                        .WithMany()
+                        .HasForeignKey("SalleId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("ECampus.Classes.Commune.Utilisateur", "Utilisateur")
+                        .WithOne()
+                        .HasForeignKey("ECampus.Classes.Commune.Etudiant", "UtilisateurId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Salle");
 
                     b.Navigation("Utilisateur");
                 });

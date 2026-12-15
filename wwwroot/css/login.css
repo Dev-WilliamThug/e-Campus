@@ -216,6 +216,31 @@ body {
 .btn.is-loading .btn__spinner { display: inline-block; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* ---------- Alerte d'erreur dans la carte ---------- */
+.form-alert {
+    display: none;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .75rem 1rem;
+    border-radius: 10px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: .875rem;
+    line-height: 1.5;
+    animation: rise .3s ease both;
+}
+
+/* ASP.NET génère une <ul> à l'intérieur du div */
+.form-alert ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Le div est vide quand il n'y a pas d'erreur : on l'affiche seulement s'il a du contenu */
+.form-alert:not(:empty) { display: flex; }
+
 /* ---------- Pied de carte : lien de création de compte ---------- */
 .card__footer {
     margin-top: .25rem;
@@ -334,4 +359,84 @@ body {
     .login__brand { padding: 2rem 1.5rem; }
     .brand { margin-bottom: .5rem; }
     .login__tagline { font-size: 1.4rem; }
+}
+
+/* ---------- Choix du type de compte ---------- */
+.type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 540px;
+}
+
+.type-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem 1.5rem;
+    background: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--color-text);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, .07);
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+    cursor: pointer;
+}
+
+.type-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 28px rgba(37, 99, 235, .18);
+    transform: translateY(-3px);
+}
+
+.type-card__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: rgba(37, 99, 235, .10);
+    display: grid;
+    place-items: center;
+    color: var(--color-primary);
+    transition: background .2s;
+}
+
+.type-card:hover .type-card__icon { background: rgba(37, 99, 235, .18); }
+
+.type-card__label { font-size: 1.1rem; font-weight: 600; }
+
+.type-card__desc {
+    font-size: .82rem;
+    color: var(--color-muted);
+    text-align: center;
+    line-height: 1.5;
+}
+
+@media (max-width: 540px) {
+    .type-grid { grid-template-columns: 1fr; max-width: 340px; }
+}
+
+/* ---------- Formulaires d'inscription ---------- */
+.fields-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .85rem;
+    color: var(--color-muted);
+    text-decoration: none;
+    transition: color .15s;
+}
+
+.back-link:hover { color: var(--color-primary); }
+
+@media (max-width: 520px) {
+    .fields-row { grid-template-columns: 1fr; }
 }

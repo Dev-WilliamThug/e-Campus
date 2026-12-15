@@ -1,3 +1,4 @@
+using ECampus.Areas.Administrateur.ViewModels;
 using ECampus.Classes.Commune;
 using ECampus.Services.Communes;
 using Microsoft.AspNetCore.Mvc;
@@ -10,6 +11,7 @@ public class ComptesController : AdministrateurBaseController
 
     public ComptesController(CompteService comptes) => _comptes = comptes;
 
+    // ── Validation des comptes en attente ────────────────────────────────
     public async Task<IActionResult> Index() =>
         View(await _comptes.ListerEnAttenteAsync());
 
@@ -28,5 +30,27 @@ public class ComptesController : AdministrateurBaseController
         var ok = await _comptes.ChangerStatutAsync(id, statut);
         TempData["Message"] = ok ? succes : "Compte introuvable ou déjà traité.";
         return RedirectToAction(nameof(Index));
+    }
+
+    // ── Création d'un compte administrateur ─────────────────────────────
+    [HttpGet]
+    public IActionResult CreerAdmin() => View(new CreerAdminViewModel());
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreerAdmin(CreerAdminViewModel model)
+    {
+        if (!ModelState.IsValid)
+            return View(model);
+
+        if (await _comptes.MailExisteAsync(model.Mail))
+        {
+            ModelState.AddModelError(nameof(model.Mail), "Cette adresse e-mail est déjà utilisée.");
+            return View(model);
+        }
+
+        await _comptes.CreerAdministrateurAsync(model);
+        TempData["Message"] = $"Compte administrateur créé pour {model.Prenom} {model.Nom}.";
+        return RedirectToAction(nameof(CreerAdmin));
     }
 }

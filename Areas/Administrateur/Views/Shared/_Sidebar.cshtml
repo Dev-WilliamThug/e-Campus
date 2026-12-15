@@ -24,6 +24,10 @@
            class="nav-link @Actif("Comptes", "Index")">
             <i class="bi bi-person-check"></i><span>Validation des comptes</span>
         </a>
+        <a asp-area="Administrateur" asp-controller="Comptes" asp-action="CreerAdmin"
+           class="nav-link @Actif("Comptes", "CreerAdmin")">
+            <i class="bi bi-shield-plus"></i><span>Créer un administrateur</span>
+        </a>
 
     </nav>
 

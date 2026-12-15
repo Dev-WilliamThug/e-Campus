@@ -18,6 +18,7 @@ namespace ECampus.Data
         public DbSet<Salle> Salles => Set<Salle>();
         public DbSet<Matiere> Matieres => Set<Matiere>();
         public DbSet<Enseignant> Enseignants => Set<Enseignant>();
+        public DbSet<Etudiant> Etudiants => Set<Etudiant>();
         public DbSet<Creneau> Creneaux => Set<Creneau>();
         
 

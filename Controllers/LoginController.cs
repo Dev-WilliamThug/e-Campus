@@ -30,8 +30,8 @@ namespace ECampus.Controllers
             {
                 RoleUtilisateur.Responsable => RedirectToAction("Index", "TableauBord", new { area = "Responsable" }),
                 RoleUtilisateur.Enseignant => RedirectToAction("Index", "TableauDeBord", new { area = "Enseignant" }),
-                RoleUtilisateur.Etudiant => RedirectToAction("Index", "Etudiant", new { area = "Etudiant" }),
-                RoleUtilisateur.Administrateur => RedirectToAction("Index", "Home"),   // pas d'Area admin pour l'instant
+                    RoleUtilisateur.Etudiant => RedirectToAction("Index", "Etudiant", new { area = "Etudiant" }),
+                    RoleUtilisateur.Administrateur => RedirectToAction("Index", "TableauBord", new { area = "Administrateur" }),
                 _ => RedirectToAction("Login")
             };
         }
